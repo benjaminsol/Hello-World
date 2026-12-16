@@ -17,5 +17,10 @@ Anatomy notes for scripts (standard anatomy):
 - Subscapularis: covers the front (rib side) of the shoulder blade and attaches to the
   front of the upper arm bone (lesser tubercle). Largest rotator cuff muscle; rotates the
   arm inward and helps keep the shoulder joint centred.
-- Psoas work is done carefully by trained hands; don't teach viewers to dig into their
-  own abdomen. At-home content should use gentle lengthening and awareness instead.
+- Ben (Dec 16): self-treatment of the psoas can be very effective. Scripts may teach
+  viewers to find and hold their own psoas and encourage release, never to the point of
+  pain. Cues: lie on your back, knees bent; find the front hip bone, move about two inches
+  in toward the belly button; sink fingertips in slowly on an exhale; lift the foot slightly
+  to feel the muscle engage, then relax and hold gentle pressure while breathing.
+  Safety: move your fingers if you feel a pulse; skip it if pregnant, after recent abdominal
+  surgery, or with a hernia; stop for sharp pain, tingling or numbness.

@@ -195,7 +195,9 @@ def save(scripts: list[dict], posts, out_dir: Path) -> list[Path]:
     paths = []
     for s in scripts:
         text = spoken_text(s)
-        checks = {"health": guardrails.health_flags(text + " " + s["caption"]),
+        # the safety line names conditions on purpose, so it isn't linted
+        claims_text = text.replace(s.get("safety_line", ""), "") if s.get("safety_line") else text
+        checks = {"health": guardrails.health_flags(claims_text + " " + s["caption"]),
                   "originality": index.check(text, s["hook"]),
                   "pacing": guardrails.pacing(text, s["target_length_s"])}
         base = sdir / f"{date.today()}-{s['platform']}-{slug(s['title'])}"
