@@ -1,0 +1,85 @@
+# Viral-trend voiceover script bot
+
+Studies the top creators in a niche (starting with massage / bodywork), finds what their
+breakout posts have in common (hooks, structure, length, topics), and writes **original**
+voiceover scripts for you to record. Every script comes with a shot list, caption,
+hashtags, a list of its health claims, and automatic checks for risky health wording and
+for phrases that echo another creator.
+
+```
+collect  ->  data/posts.jsonl  ->  analyze  ->  data/patterns.json + analysis.md  ->  write  ->  data/scripts/*.md
+```
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+ant auth login            # or: export ANTHROPIC_API_KEY=...
+```
+
+## 1. Collect posts (official sources only)
+
+Scraping TikTok, Instagram, YouTube or Facebook breaks their terms, so each platform uses
+what it officially allows:
+
+| platform | how | what you need |
+|---|---|---|
+| YouTube | `python -m scriptbot collect-youtube` finds ~100 top channels for the niche's search terms, then reads each one's last 50 uploads with views, likes, comments, length | Free `YOUTUBE_API_KEY` (Google Cloud console, enable YouTube Data API v3). A run uses ~2-3k of the 10k daily quota. |
+| Instagram | `python -m scriptbot collect-instagram creators.txt` reads public posts and like/comment counts of the Business/Creator accounts you list (Meta's Business Discovery API) | Your own IG professional account linked to a Facebook Page, a Meta developer app, `IG_USER_ID` and `IG_ACCESS_TOKEN`. Template: `scriptbot/templates/instagram_usernames.txt` |
+| TikTok | `python -m scriptbot import tiktok.csv` | TikTok's Research API is for non-commercial academic research only, so use a CSV: from TikTok Creative Center, your own browsing, or a licensed analytics tool export |
+| Facebook | `python -m scriptbot import facebook.csv` | Meta doesn't offer other Pages' post stats without app review, so same CSV route |
+
+CSV columns (template in `scriptbot/templates/posts_template.csv`): `platform, creator,
+followers, url, title, caption, hook, transcript, views, likes, comments, shares,
+duration_s, posted_at`. Numbers like `1.2M` and `85k` are fine. Only platform, creator and
+url are required, but the hook (first line said) helps the analysis most.
+
+## 2. Analyze
+
+```bash
+python -m scriptbot analyze               # all platforms
+python -m scriptbot analyze --platform tiktok
+```
+
+Each post is scored against its own creator's median, so a small creator's breakout counts
+as much as a big creator's average post. The bot counts hook features (questions, "you",
+numbers, myth/mistake framing...) in breakouts vs everything else, then Claude names the
+hook patterns, structures and topic angles as templates. Output: `data/analysis.md`.
+
+## 3. Write scripts
+
+```bash
+python -m scriptbot write --platform tiktok --count 5
+python -m scriptbot write --platform youtube-shorts --topic "tension headaches" --count 3
+python -m scriptbot write --persona "a licensed massage therapist in Denver"
+```
+
+Platforms: `tiktok` (35s), `instagram` (30s), `facebook` (40s), `youtube-shorts` (40s),
+`youtube` (4 min). Override with `--length`. Scripts land in `data/scripts/` as Markdown
+(read the **Voiceover** section straight off your phone) plus JSON. Titles already written
+are remembered so new runs don't repeat ideas. See `scriptbot/examples/` for what a script
+looks like.
+
+Any script with a **Review before recording** box has wording to fix: health claims that
+overpromise or step outside massage scope (cure, detox, realign, named conditions), or a
+phrase that also appears in a collected post.
+
+`--dry-run` on `analyze` or `write` saves the exact prompt to `data/prompts/` without
+calling Claude.
+
+## Health accuracy
+
+Scripts follow massage scope of practice: no diagnosing, no cure/detox/alignment/weight
+loss claims, a "see a doctor or PT" line whenever pain could be serious, and every factual
+claim listed with its basis and confidence. The rules live in `scriptbot/niches.py`
+(`scope_notes`) and `scriptbot/guardrails.py`. You're still the final check before posting.
+
+## Adding a niche
+
+Copy the `massage` block in `scriptbot/niches.py`, change the search terms, hashtags,
+topics and scope notes, then pass `--niche yourniche`.
+
+## Tests
+
+`python tests/test_scriptbot.py` (offline, uses `scriptbot/samples/sample_posts.csv`,
+which is made-up sample data).
