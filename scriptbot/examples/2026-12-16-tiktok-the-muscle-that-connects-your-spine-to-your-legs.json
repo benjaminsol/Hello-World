@@ -1,0 +1,73 @@
+{
+  "script": {
+    "title": "The muscle that connects your spine to your legs",
+    "platform": "tiktok",
+    "topic": "psoas as a deep muscle lock",
+    "hook_pattern_used": "Surprising fact",
+    "structure_used": "Fact -> why it matters -> sitting problem -> gentle lengthening -> safety -> CTA",
+    "target_length_s": 50,
+    "hook": "Just one muscle connects the bones of your lower back to your legs.",
+    "on_screen_hook_text": "1 muscle links low back to legs",
+    "beats": [
+      {
+        "time": "3-11s",
+        "voiceover": "It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the top of your thigh bone.",
+        "on_screen_text": "Meet your psoas",
+        "b_roll": "Anatomy graphic of the psoas, or tracing the path on your own body",
+        "stock_search": "psoas anatomy"
+      },
+      {
+        "time": "11-20s",
+        "voiceover": "Sit all day and it stays short. When it can't lengthen, your lower back and hips have to work around it. That's why I call it a deep muscle lock.",
+        "on_screen_text": "Short psoas = hips and low back compensate",
+        "b_roll": "Person sitting at a desk for hours, then standing up stiffly",
+        "stock_search": "office worker standing up stiff"
+      },
+      {
+        "time": "20-32s",
+        "voiceover": "Try this. Half kneel. Tuck your tailbone slightly. Lengthen up through the front of your body, and let the front of your hip open. Breathe. No forcing.",
+        "on_screen_text": "Half kneel. Tuck. Lengthen. Breathe.",
+        "b_roll": "You demonstrating a gentle half-kneeling hip flexor stretch",
+        "stock_search": "kneeling hip flexor stretch"
+      }
+    ],
+    "cta": "In a Transformational Massage session, I release it directly. Follow to learn more.",
+    "caption": "Your psoas is the only muscle linking your lumbar spine to your thigh bones. Here's a gentle way to give it length.",
+    "hashtags": [
+      "transformationalmassage",
+      "psoas",
+      "hipflexors",
+      "lowerbackpain",
+      "mobility"
+    ],
+    "health_claims": [
+      {
+        "claim": "The psoas is the only muscle connecting the lumbar spine directly to the femur",
+        "basis": "Standard anatomy",
+        "confidence": "well established"
+      },
+      {
+        "claim": "Prolonged sitting keeps the hip flexors in a shortened position",
+        "basis": "Basic biomechanics",
+        "confidence": "well established"
+      },
+      {
+        "claim": "A restricted psoas can make the hips and lower back compensate",
+        "basis": "Functional anatomy; practitioner experience",
+        "confidence": "some evidence"
+      }
+    ],
+    "safety_line": "Don't dig into your own belly to reach it. And if back pain is sharp or travels down your leg, see a doctor first.",
+    "why_this_should_perform": "'Only one muscle' fact hook is highly shareable; the sitting connection is relatable; a safe follow-along move adds saves."
+  },
+  "checks": {
+    "health": [],
+    "originality": [],
+    "pacing": {
+      "words": 129,
+      "estimated_seconds": 50,
+      "target_seconds": 50,
+      "ok": true
+    }
+  }
+}

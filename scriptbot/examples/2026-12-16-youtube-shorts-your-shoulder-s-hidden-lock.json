@@ -1,0 +1,80 @@
+{
+  "script": {
+    "title": "Your shoulder's hidden lock",
+    "platform": "youtube-shorts",
+    "topic": "subscapularis as a deep muscle lock",
+    "hook_pattern_used": "Hidden cause",
+    "structure_used": "Hidden cause -> where it is -> what it restricts -> quick check -> CTA",
+    "target_length_s": 55,
+    "hook": "If your shoulder feels stuck, the problem might be under your shoulder blade.",
+    "on_screen_hook_text": "Stuck shoulder? Look underneath.",
+    "beats": [
+      {
+        "time": "3-12s",
+        "voiceover": "Your subscapularis covers the underside of your shoulder blade, the side against your ribs, and attaches to the front of your upper arm. It's the biggest rotator cuff muscle.",
+        "on_screen_text": "Subscapularis: the biggest rotator cuff muscle",
+        "b_roll": "Anatomy graphic of the shoulder blade, subscapularis highlighted",
+        "stock_search": "shoulder anatomy"
+      },
+      {
+        "time": "12-22s",
+        "voiceover": "It rotates your arm inward and helps keep the joint centred. When it can't lengthen, your arm can't fully turn out or reach overhead. The whole shoulder works around it.",
+        "on_screen_text": "Can't lengthen = can't reach",
+        "b_roll": "Person struggling to reach a high shelf",
+        "stock_search": "reaching high shelf"
+      },
+      {
+        "time": "22-34s",
+        "voiceover": "Quick check. Elbows bent at your sides. Slowly turn your hands outward. Does one side stop sooner? That's a clue. Notice it, breathe, and let it lengthen.",
+        "on_screen_text": "Elbows in. Hands out. Compare sides.",
+        "b_roll": "You demonstrating external rotation with elbows tucked",
+        "stock_search": "shoulder rotation exercise"
+      },
+      {
+        "time": "34-40s",
+        "voiceover": "In Transformational Massage, releasing this lock is often where a stuck shoulder starts to move again.",
+        "on_screen_text": "Release the lock",
+        "b_roll": "Gentle work around the shoulder blade on a client",
+        "stock_search": "shoulder massage"
+      }
+    ],
+    "cta": "Follow for the next deep muscle lock.",
+    "caption": "The subscapularis hides under your shoulder blade, and it can decide how your whole shoulder moves.",
+    "hashtags": [
+      "transformationalmassage",
+      "shoulderpain",
+      "rotatorcuff",
+      "mobility",
+      "shorts"
+    ],
+    "health_claims": [
+      {
+        "claim": "The subscapularis lies on the front of the scapula, attaches to the lesser tubercle of the humerus, and is the largest rotator cuff muscle",
+        "basis": "Standard anatomy",
+        "confidence": "well established"
+      },
+      {
+        "claim": "It internally rotates the arm and helps stabilise the shoulder joint",
+        "basis": "Standard anatomy",
+        "confidence": "well established"
+      },
+      {
+        "claim": "Restriction can limit external rotation and overhead reach",
+        "basis": "Functional anatomy; practitioner experience",
+        "confidence": "some evidence"
+      }
+    ],
+    "safety_line": "Shoulder pain after a fall or injury, weakness, or pain at night? See a doctor or physical therapist first.",
+    "why_this_should_perform": "Hidden-cause hook for a very common complaint, plus a self-test viewers will try and comment on."
+  },
+  "checks": {
+    "health": [],
+    "originality": [],
+    "pacing": {
+      "words": 141,
+      "estimated_seconds": 54,
+      "target_seconds": 55,
+      "ok": true
+    }
+  }
+}

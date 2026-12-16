@@ -43,7 +43,8 @@ BRANDS = {
         "persona": "a massage therapist who developed and practices Transformational Massage",
         "approach": (
             "Transformational Massage integrates awareness and elongation. It creates space for "
-            "muscles to relax, then releases deep muscle locks (long-held patterns of tension) so "
+            "muscles to relax, then releases deep muscle locks (key muscles whose attachments decide "
+            "whether a whole region can function, like the psoas or the subscapularis) so "
             "the body can shift how it holds itself. As alignment shifts, proprioception (your "
             "sense of where your body is in space) and everyday function can change with it."
         ),
@@ -51,7 +52,7 @@ BRANDS = {
             "awareness: noticing how you hold yourself is part of the work, not separate from it",
             "elongation: lengthening rather than forcing or crushing tissue",
             "space: muscles let go when they are given room, not when they are attacked",
-            "deep muscle locks: tension the body has held so long it feels normal",
+            "deep muscle locks: muscles that, because of how they attach to the rest of the system, decide whether a region can function well. When one lacks extensibility it restricts function; releasing it can make the whole region work more efficiently. Examples: psoas (lumbo-pelvic region), subscapularis (shoulder). Not just any tight spot or 'knot'",
             "alignment shifts: once locks release, posture can reorganise on its own",
             "proprioception and function: moving, standing and breathing feel different afterward",
         ],
@@ -61,6 +62,7 @@ BRANDS = {
             "Contrast: 'deeper is better' / 'crush the knot' vs creating space and elongation",
             "A 30-60 second awareness or elongation exercise viewers can try at home",
             "The 5-minute body awareness practice (five 1-minute check-ins a day): teach it, do it live, or explain why it works",
+            "Deep muscle lock spotlight: one lock (psoas, subscapularis), where it attaches, what it restricts when short, and what clients notice when it releases",
             "Posture as a relationship, not a position: lengthen the space between solar plexus and pubic symphysis (Feldenkrais: act-ure, not posture)",
             "Client transformation story with a [your client story] slot (with consent, no names)",
             "Who this work is for and who should see a doctor or PT first",
