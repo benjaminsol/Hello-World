@@ -32,8 +32,8 @@
       },
       {
         "time": "30-38s",
-        "voiceover": "Lift that foot just off the floor. Feel the muscle switch on under your fingers? That's your psoas. Now set the foot down and let it relax.",
-        "on_screen_text": "Lift the foot. Feel it engage. Relax.",
+        "voiceover": "Now slightly raise that leg. If you're on your psoas, you'll feel it contract under your fingers. Don't feel it? Shift your fingers a little and try again. Then set the leg down and let it relax.",
+        "on_screen_text": "Raise the leg slightly. Feel it contract? You found it.",
         "b_roll": "Close-up: foot lifting slightly, fingers staying in place",
         "stock_search": "lying hip flexor exercise"
       },
@@ -83,8 +83,8 @@
     "health": [],
     "originality": [],
     "pacing": {
-      "words": 198,
-      "estimated_seconds": 76,
+      "words": 208,
+      "estimated_seconds": 80,
       "target_seconds": 75,
       "ok": true
     }
