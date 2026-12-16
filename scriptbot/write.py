@@ -48,7 +48,34 @@ Health accuracy rules:
 - No cure, detox, permanent-fix, alignment, weight-loss or immunity claims. No diagnosing.
 - If the topic touches pain that could be serious, include a one-line safety_line telling
   people when to see a doctor or physical therapist. Otherwise safety_line can be "".
-- Prefer "can help you feel", "many people find", "research suggests" over promises."""
+- Prefer "can help you feel", "many people find", "research suggests" over promises.{brand_block}"""
+
+BRAND_BLOCK = """
+
+Every script promotes the creator's own technique, {name}:
+{approach}
+
+Key ideas to draw on (one or two per script, in plain words):
+{key_ideas}
+
+Content pillars to rotate through:
+{pillars}
+
+Tie whatever trending topic or hook you use back to this approach, so a viewer finishes
+knowing what makes {name} different. Mention it by name at least once, naturally.
+CTA ideas: {ctas}. Always include #{tag} in hashtags.
+How to talk about results: {wording}"""
+
+
+def brand_block(brand: dict | None) -> str:
+    if not brand:
+        return ""
+    return BRAND_BLOCK.format(
+        name=brand["name"], approach=brand["approach"],
+        key_ideas="\n".join(f"- {k}" for k in brand["key_ideas"]),
+        pillars="\n".join(f"- {k}" for k in brand["pillars"]),
+        ctas="; ".join(brand["cta_ideas"]), tag=brand["hashtags"][0],
+        wording=brand["wording_rules"])
 
 
 def _recent_titles(out_dir: Path, n: int = 40) -> list[str]:
@@ -57,7 +84,8 @@ def _recent_titles(out_dir: Path, n: int = 40) -> list[str]:
 
 
 def build_prompt(patterns: dict | None, stats: dict | None, platform: str, count: int,
-                 length_s: int, topic: str | None, niche: dict, avoid_titles: list[str]) -> str:
+                 length_s: int, topic: str | None, niche: dict, avoid_titles: list[str],
+                 brand: dict | None = None) -> str:
     parts = []
     if patterns:
         parts.append("Niche patterns from the analysis of top creators' breakout posts:\n"
@@ -65,6 +93,9 @@ def build_prompt(patterns: dict | None, stats: dict | None, platform: str, count
     else:
         parts.append("No analysis yet. Use proven short-form mechanics (curiosity hook, "
                      "myth-bust, quick demo, list) and these topic seeds: " + "; ".join(niche["topics"]))
+    if brand:
+        parts.append(f"Use the trend patterns for packaging (hook, structure, pacing). The substance "
+                     f"comes from {brand['name']}, as described in your instructions.")
     if stats and stats.get("hook_feature_lift"):
         top = [d["feature"] for d in stats["hook_feature_lift"][:4]]
         parts.append(f"Hook features most over-represented in breakouts: {', '.join(top)}.")
@@ -118,12 +149,14 @@ def to_markdown(s: dict, checks: dict) -> str:
 
 
 def run(*, patterns: dict | None, stats: dict | None, posts, niche: dict, out_dir: Path,
-        platform: str, count: int, length_s: int | None, topic: str | None, persona: str,
-        dry_run: bool = False) -> list[Path]:
+        platform: str, count: int, length_s: int | None, topic: str | None, persona: str | None,
+        brand: dict | None = None, dry_run: bool = False) -> list[Path]:
     length_s = length_s or PLATFORM_LENGTH.get(platform, 35)
     prompt = build_prompt(patterns, stats, platform, count, length_s, topic, niche,
-                          _recent_titles(out_dir))
-    system = SYSTEM.format(persona=persona, label=niche["label"], scope=niche["scope_notes"])
+                          _recent_titles(out_dir), brand)
+    persona = persona or (brand or {}).get("persona") or "a massage therapist and wellness creator"
+    system = SYSTEM.format(persona=persona, label=niche["label"], scope=niche["scope_notes"],
+                           brand_block=brand_block(brand))
     result = llm.structured(system, prompt, SCRIPT_SCHEMA,
                             dry_run_path=(out_dir / "prompts" / "write_prompt.md") if dry_run else None)
     if result is None:

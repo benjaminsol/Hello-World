@@ -1,5 +1,9 @@
 # Viral-trend voiceover script bot
 
+Scripts promote **Transformational Massage** by default: the trend analysis decides the
+packaging (hooks, structure, pacing) and the technique supplies the substance (awareness,
+elongation, space, deep muscle locks, alignment shifts, proprioception and function).
+
 Studies the top creators in a niche (starting with massage / bodywork), finds what their
 breakout posts have in common (hooks, structure, length, topics), and writes **original**
 voiceover scripts for you to record. Every script comes with a shot list, caption,
@@ -51,8 +55,13 @@ hook patterns, structures and topic angles as templates. Output: `data/analysis.
 ```bash
 python -m scriptbot write --platform tiktok --count 5
 python -m scriptbot write --platform youtube-shorts --topic "tension headaches" --count 3
-python -m scriptbot write --persona "a licensed massage therapist in Denver"
+python -m scriptbot write --brand none           # general massage scripts, no technique
+python -m scriptbot write --persona "the founder of Transformational Massage in Denver"
 ```
+
+The technique profile (description, key ideas, content pillars, CTAs, how to talk about
+alignment results) lives in `BRANDS` in `scriptbot/niches.py`. Edit it there as your
+wording evolves.
 
 Platforms: `tiktok` (35s), `instagram` (30s), `facebook` (40s), `youtube-shorts` (40s),
 `youtube` (4 min). Override with `--length`. Scripts land in `data/scripts/` as Markdown

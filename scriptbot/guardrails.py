@@ -19,7 +19,7 @@ RISKY = [
     (r"\b(detox|toxins?|flush(es|ing)? out)\b", "Toxin-flushing claims are not supported by evidence."),
     (r"\b(guarantee[ds]?|100%|always works|never fails)\b", "Absolute promises."),
     (r"\b(permanent(ly)?|forever|for good)\b", "Permanent-fix promises."),
-    (r"\b(realign|re-align|put .{0,15} back in place|pop .{0,10} back)\b", "Alignment claims are chiropractic/medical scope."),
+    (r"\b(realign|re-align|put .{0,15} back in place|pop .{0,10} back)\b", "Structural fix wording. Describe alignment as how the body reorganises or what clients notice."),
     (r"\b(diagnos\w*|you (have|probably have) (a |an )?\w+ (disorder|syndrome|disease|injury))", "Diagnosing viewers."),
     (r"\b(pinched nerve|herniat\w+|sciatica|disc bulge|slipped disc)\b", "Named medical condition: add 'see a doctor or PT' and avoid implying you treat it."),
     (r"\b(boost(s|ing)? (your )?immun\w*|weight loss|lose weight|burn fat|cellulite)\b", "Unsupported benefit claim."),

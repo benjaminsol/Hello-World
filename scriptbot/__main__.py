@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from . import analyze, collect_instagram, collect_youtube, importer, write
-from .niches import NICHES
+from .niches import BRANDS, NICHES
 from .store import Store
 
 
@@ -47,8 +47,9 @@ def main(argv=None):
     w.add_argument("--count", type=int, default=5)
     w.add_argument("--length", type=int, help="seconds (default depends on platform)")
     w.add_argument("--topic", help="force a topic, e.g. 'tension headaches'")
-    w.add_argument("--persona", default="a massage therapist and wellness creator",
-                   help="who is speaking, e.g. 'a licensed massage therapist in Austin'")
+    w.add_argument("--brand", default="transformational", choices=sorted(BRANDS) + ["none"],
+                   help="technique every script promotes (default: transformational; 'none' for general scripts)")
+    w.add_argument("--persona", help="who is speaking (default comes from the brand profile)")
     w.add_argument("--dry-run", action="store_true")
 
     sub.add_parser("status", help="what's collected so far")
@@ -85,7 +86,7 @@ def main(argv=None):
         paths = write.run(patterns=store.read_json("patterns.json"), stats=store.read_json("stats.json"),
                           posts=store.load(), niche=niche, out_dir=store.dir, platform=args.platform,
                           count=args.count, length_s=args.length, topic=args.topic,
-                          persona=args.persona, dry_run=args.dry_run)
+                          persona=args.persona, brand=BRANDS.get(args.brand), dry_run=args.dry_run)
         print("\n".join(f"Wrote {p}" for p in paths))
     elif args.cmd == "status":
         posts = store.load()

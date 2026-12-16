@@ -33,3 +33,47 @@ NICHES = {
         ),
     },
 }
+
+
+# Brand / technique profiles: what every script promotes. The niche analysis finds what
+# performs; the brand decides what the scripts are about and how they sound.
+BRANDS = {
+    "transformational": {
+        "name": "Transformational Massage",
+        "persona": "a massage therapist who developed and practices Transformational Massage",
+        "approach": (
+            "Transformational Massage integrates awareness and elongation. It creates space for "
+            "muscles to relax, then releases deep muscle locks (long-held patterns of tension) so "
+            "the body can shift how it holds itself. As alignment shifts, proprioception (your "
+            "sense of where your body is in space) and everyday function can change with it."
+        ),
+        "key_ideas": [
+            "awareness: noticing how you hold yourself is part of the work, not separate from it",
+            "elongation: lengthening rather than forcing or crushing tissue",
+            "space: muscles let go when they are given room, not when they are attacked",
+            "deep muscle locks: tension the body has held so long it feels normal",
+            "alignment shifts: once locks release, posture can reorganise on its own",
+            "proprioception and function: moving, standing and breathing feel different afterward",
+        ],
+        "pillars": [
+            "Explain one idea of the approach through an everyday problem (desk neck, tight hips, shallow breathing)",
+            "What a Transformational Massage session feels like, from the client's side",
+            "Contrast: 'deeper is better' / 'crush the knot' vs creating space and elongation",
+            "A 30-60 second awareness or elongation exercise viewers can try at home",
+            "Client transformation story with a [your client story] slot (with consent, no names)",
+            "Who this work is for and who should see a doctor or PT first",
+        ],
+        "cta_ideas": [
+            "Follow to learn how your body holds tension",
+            "Book a Transformational Massage session (link in bio)",
+            "Try this and tell me what you noticed",
+        ],
+        "hashtags": ["transformationalmassage"],
+        "wording_rules": (
+            "Describe alignment changes as how the body reorganises, how clients stand, move or "
+            "breathe differently, or what they notice, framed as this approach and your clients' "
+            "experience. Do not claim it structurally corrects the skeleton, puts anything 'back in "
+            "place', fixes posture permanently, or treats a diagnosed condition."
+        ),
+    },
+}
