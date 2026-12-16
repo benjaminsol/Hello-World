@@ -1,0 +1,21 @@
+[
+  {"id": "laozi-journey", "text": "A journey of a thousand miles begins with a single step.", "author": "Lao Tzu", "source": "Tao Te Ching, ch. 64", "tags": ["start", "progress"]},
+  {"id": "laozi-mighty", "text": "He who conquers others is strong; he who conquers himself is mighty.", "author": "Lao Tzu", "source": "Tao Te Ching, ch. 33", "tags": ["discipline"]},
+  {"id": "aurelius-thoughts", "text": "The happiness of your life depends upon the quality of your thoughts.", "author": "Marcus Aurelius", "source": "Meditations", "tags": ["mind", "happiness"]},
+  {"id": "aurelius-be-one", "text": "Waste no more time arguing about what a good man should be. Be one.", "author": "Marcus Aurelius", "source": "Meditations, 10.16", "tags": ["action"]},
+  {"id": "aurelius-little", "text": "Very little is needed to make a happy life; it is all within yourself, in your way of thinking.", "author": "Marcus Aurelius", "source": "Meditations, 7.67", "tags": ["happiness", "mind"]},
+  {"id": "seneca-postponing", "text": "While we are postponing, life speeds by.", "author": "Seneca", "source": "Letters to Lucilius, 1", "tags": ["time", "action"]},
+  {"id": "seneca-learning", "text": "As long as you live, keep learning how to live.", "author": "Seneca", "source": "Letters to Lucilius, 76", "tags": ["growth"]},
+  {"id": "epictetus-opinions", "text": "Men are disturbed not by things, but by the opinions about things.", "author": "Epictetus", "source": "Enchiridion, 5", "tags": ["mind"]},
+  {"id": "ovid-pain", "text": "Be patient and tough; some day this pain will be useful to you.", "author": "Ovid", "source": "Amores", "tags": ["resilience"]},
+  {"id": "thoreau-dreams", "text": "If one advances confidently in the direction of his dreams, he will meet with a success unexpected in common hours.", "author": "Henry David Thoreau", "source": "Walden", "tags": ["dreams", "courage"]},
+  {"id": "thoreau-heaven", "text": "Heaven is under our feet as well as over our heads.", "author": "Henry David Thoreau", "source": "Walden", "tags": ["nature"]},
+  {"id": "thoreau-wildness", "text": "We need the tonic of wildness.", "author": "Henry David Thoreau", "source": "Walden", "tags": ["nature"]},
+  {"id": "thoreau-simplify", "text": "Our life is frittered away by detail. Simplify, simplify.", "author": "Henry David Thoreau", "source": "Walden", "tags": ["simplicity"]},
+  {"id": "emerson-trust", "text": "Trust thyself: every heart vibrates to that iron string.", "author": "Ralph Waldo Emerson", "source": "Self-Reliance", "tags": ["confidence"]},
+  {"id": "emerson-earth-laughs", "text": "Earth laughs in flowers.", "author": "Ralph Waldo Emerson", "source": "Hamatreya", "tags": ["nature"]},
+  {"id": "muir-mountains", "text": "The mountains are calling and I must go.", "author": "John Muir", "source": "Letter, 1873", "tags": ["nature", "adventure"]},
+  {"id": "muir-walk", "text": "In every walk with nature one receives far more than he seeks.", "author": "John Muir", "source": "Steep Trails", "tags": ["nature"]},
+  {"id": "keller-optimism", "text": "Optimism is the faith that leads to achievement.", "author": "Helen Keller", "source": "Optimism, 1903", "tags": ["hope"]},
+  {"id": "dickinson-hope", "text": "“Hope” is the thing with feathers that perches in the soul.", "author": "Emily Dickinson", "source": "Poem 254", "tags": ["hope"]}
+]
