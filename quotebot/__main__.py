@@ -1,10 +1,11 @@
 """Quote video bot.
 
 Examples:
-  python -m quotebot make                       # random quote, random landscape clip, Shorts format
+  python -m quotebot make                       # random quote, random landscape clip, YouTube Shorts
+  python -m quotebot make --platform all        # same quote, one video per platform
   python -m quotebot make --count 5 --music music/
   python -m quotebot make --quote "Stay curious." --author "Me" --query "ocean sunset"
-  python -m quotebot make --clips my_clips/ --format landscape --duration 20
+  python -m quotebot make --clips my_clips/ --platform youtube,tiktok
   python -m quotebot quotes                     # list the quote library
 """
 from __future__ import annotations
@@ -51,26 +52,40 @@ def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
 
 
-def youtube_text(q: dict, clip: sources.Clip, music: Path | None) -> str:
-    title = f"“{q['text']}” — {q['author']}" if q.get("author") else q["text"]
-    if len(title) > 95:
-        title = f"{q['author']} on {q.get('tags', ['life'])[0]} #shorts" if q.get("author") else title[:95]
+def post_text(q: dict, clip: sources.Clip, music: Path | None, plat: render.Platform) -> str:
+    """Ready-to-paste title/caption for the platform."""
+    quote_line = f"\u201c{q['text']}\u201d"
+    by = f"\u2014 {q['author']}" + (f", {q['source']}" if q.get("source") else "") if q.get("author") else ""
     tags = " ".join(f"#{t}" for t in (q.get("tags") or [])[:3])
-    lines = [
-        f"TITLE: {title}",
-        "",
-        "DESCRIPTION:",
-        f"“{q['text']}”",
-        f"— {q['author']}" + (f", {q['source']}" if q.get("source") else "") if q.get("author") else "",
-        "",
-        f"#quotes #motivation #inspiration {tags}".strip(),
-        "",
-        "Credits:",
-        f"{clip.credit or 'Footage: own library'} {clip.page_url}".strip(),
-    ]
+    hashtags = f"#quotes #motivation #inspiration {tags} {plat.hashtags}".split()
+    credit = f"{clip.credit or 'Footage: own library'} {clip.page_url}".strip()
+    lines = [f"PLATFORM: {plat.label}", ""]
+    if plat.label.startswith("YouTube"):
+        title = f"{quote_line} \u2014 {q['author']}" if q.get("author") else quote_line
+        if len(title) > 95:
+            title = f"{q['author'] or 'A quote'} on {(q.get('tags') or ['life'])[0]}"
+        if plat.hashtags and plat.hashtags not in title:
+            title = f"{title} {plat.hashtags}"[:100]
+        lines += [f"TITLE: {title}", "", "DESCRIPTION:"]
+    else:
+        lines += ["CAPTION:"]
+    lines += [quote_line, by, "", " ".join(dict.fromkeys(hashtags)), "", "Credits:", credit]
     if music:
         lines.append(f"Music: {music.stem}")
     return "\n".join(lines) + "\n"
+
+
+def parse_platforms(value: str) -> list[str]:
+    names = [n.strip().lower() for n in value.split(",") if n.strip()]
+    if names == ["all"]:
+        return list(render.PLATFORMS)
+    out = []
+    for n in names:
+        n = render.ALIASES.get(n, n)
+        if n not in render.PLATFORMS:
+            raise SystemExit(f"Unknown platform '{n}'. Choose from: all, {', '.join(render.PLATFORMS)}")
+        out.append(n)
+    return out
 
 
 def cmd_make(a) -> int:
@@ -86,8 +101,13 @@ def cmd_make(a) -> int:
               file=sys.stderr)
         return 2
 
-    W, H = render.FORMATS[a.format]
-    orientation = "portrait" if H > W else "landscape"
+    platforms = parse_platforms(a.format or a.platform)
+    # One clip per orientation, so a quote looks the same everywhere it's posted
+    # while each platform still gets footage shot for its shape.
+    groups: dict[str, list[str]] = {}
+    for name in platforms:
+        W, H = render.PLATFORMS[name].size
+        groups.setdefault("landscape" if W > H else "portrait", []).append(name)
     style = render.Style(quote_font=a.font, author_font=a.author_font, dim=a.dim)
 
     for i in range(a.count):
@@ -97,23 +117,29 @@ def cmd_make(a) -> int:
             fresh = [q for q in quotes if q["id"] not in state["used_quotes"]] or quotes
             q = rng.choice(fresh)
         query = a.query or rng.choice(DEFAULT_QUERIES)
-        clip = sources.find_clip(srcs, query, orientation, (W, H), a.duration * 0.5,
-                                 set(state["used_clips"]), rng)
-        print(f"[{i+1}/{a.count}] {q['author'] or 'quote'}: {q['text'][:50]}... | clip {clip.key} ({query})")
-        clip_path = sources.download(clip, Path(a.cache))
         music = sources.pick_music(a.music, rng)
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        out = out_dir / f"{stamp}_{slug(q['author'] or 'quote')}_{q['id'][:24]}.mp4"
-        render.render(clip_path, q["text"], q.get("author", ""), out, fmt=a.format,
-                      duration=a.duration, music=music, music_volume=a.music_volume, style=style)
-        out.with_suffix(".txt").write_text(youtube_text(q, clip, music))
+        print(f"[{i+1}/{a.count}] {q['author'] or 'quote'}: {q['text'][:50]}... ({query})")
+        for orientation, names in groups.items():
+            plats = [render.PLATFORMS[n] for n in names]
+            target = max((p.size for p in plats), key=lambda s: s[0] * s[1])
+            longest = a.duration or max(p.duration for p in plats)
+            clip = sources.find_clip(srcs, query, orientation, target, longest * 0.5,
+                                     set(state["used_clips"]), rng)
+            clip_path = sources.download(clip, Path(a.cache))
+            state["used_clips"].append(clip.key)
+            for name in names:
+                plat = render.PLATFORMS[name]
+                out = out_dir / f"{stamp}_{slug(q['author'] or 'quote')}_{q['id'][:24]}_{name}.mp4"
+                render.render(clip_path, q["text"], q.get("author", ""), out, platform=name,
+                              duration=a.duration, music=music, music_volume=a.music_volume, style=style)
+                out.with_suffix(".txt").write_text(post_text(q, clip, music, plat))
+                state["videos"].append({"file": out.name, "platform": name, "quote": q["id"],
+                                        "clip": clip.key, "credit": clip.credit, "page": clip.page_url,
+                                        "music": str(music) if music else None, "made": stamp})
+                print(f"    {plat.label:<16} -> {out}  (clip {clip.key})")
         state["used_quotes"].append(q["id"])
-        state["used_clips"].append(clip.key)
-        state["videos"].append({"file": out.name, "quote": q["id"], "clip": clip.key,
-                                "credit": clip.credit, "page": clip.page_url,
-                                "music": str(music) if music else None, "made": stamp})
         state_path.write_text(json.dumps(state, indent=2))
-        print(f"    -> {out}")
     return 0
 
 
@@ -131,8 +157,10 @@ def main(argv=None) -> int:
 
     m = sub.add_parser("make", help="render one or more videos")
     m.add_argument("--count", type=int, default=1)
-    m.add_argument("--format", choices=list(render.FORMATS), default="shorts")
-    m.add_argument("--duration", type=float, default=12.0, help="seconds")
+    m.add_argument("--platform", default="youtube-shorts",
+                   help="comma list or 'all': " + ", ".join(render.PLATFORMS))
+    m.add_argument("--format", help=argparse.SUPPRESS)  # old name, kept working (shorts/landscape)
+    m.add_argument("--duration", type=float, help="seconds (default: per platform)")
     m.add_argument("--query", help="footage search, e.g. 'mountain sunrise' (default: random landscape)")
     m.add_argument("--quote", help="use this quote instead of the library")
     m.add_argument("--author", help="author for --quote")

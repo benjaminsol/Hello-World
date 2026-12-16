@@ -8,10 +8,35 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-FORMATS = {
-    "shorts": (1080, 1920),     # vertical, for YouTube Shorts
-    "landscape": (1920, 1080),  # regular YouTube video
+@dataclass(frozen=True)
+class Platform:
+    label: str
+    size: tuple[int, int]
+    duration: float                      # default length in seconds
+    safe: tuple[int, int, int, int]      # top, right, bottom, left margins in px kept clear of app UI
+    hashtags: str = ""
+
+
+# Safe zones are approximate (Dec 2026 creator guides) and lean conservative:
+# vertical apps cover the bottom with captions/buttons and the right edge with
+# like/comment/share icons, so the quote sits a little above center and left of the icons.
+PLATFORMS = {
+    "youtube":         Platform("YouTube", (1920, 1080), 20.0, (90, 140, 90, 140)),
+    "youtube-shorts":  Platform("YouTube Shorts", (1080, 1920), 12.0, (180, 140, 420, 70), "#shorts"),
+    "tiktok":          Platform("TikTok", (1080, 1920), 12.0, (180, 150, 480, 70), "#fyp"),
+    "instagram-reels": Platform("Instagram Reels", (1080, 1920), 12.0, (230, 140, 440, 70), "#reels"),
+    "instagram-feed":  Platform("Instagram feed", (1080, 1350), 12.0, (80, 80, 80, 80)),
+    "facebook-reels":  Platform("Facebook Reels", (1080, 1920), 12.0, (230, 150, 480, 70), "#reels"),
 }
+ALIASES = {"shorts": "youtube-shorts", "landscape": "youtube", "reels": "instagram-reels"}
+
+
+def safe_box(p: Platform) -> tuple[int, int, int, int]:
+    """(left, top, right, bottom) of the area text may use."""
+    W, H = p.size
+    t, r, b, l = p.safe
+    return l, t, W - r, H - b
+
 
 # Tried in order; the first that exists is used. Override with --font.
 SERIF_FONTS = [
@@ -81,14 +106,17 @@ def _balance(draw, text, font, max_w) -> list[str]:
     return best
 
 
-def make_text_layer(size, quote: str, author: str, style: Style, out: Path) -> None:
+def make_text_layer(size, quote: str, author: str, style: Style, out: Path, box=None) -> None:
     W, H = size
+    bl, bt, br, bb = box or (0, 0, W, H)
+    bw, bh = br - bl, bb - bt
+    cx = bl + bw / 2
     img = Image.new("RGBA", size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     qfont_path = style.quote_font or first_font(SERIF_FONTS)
     afont_path = style.author_font or first_font(SANS_FONTS)
-    max_w = int(W * style.max_text_width)
-    max_h = int(H * style.max_text_height)
+    max_w = int(min(W * style.max_text_width, bw * 0.96))
+    max_h = int(min(H * style.max_text_height, bh * 0.9))
 
     # Largest font size whose wrapped quote fits the box.
     px = style.max_font_px
@@ -105,7 +133,7 @@ def make_text_layer(size, quote: str, author: str, style: Style, out: Path) -> N
     author_line = f"\u2014 {author.upper()}" if author else ""
     gap = int(px * 0.9)
     block_h = line_h * len(lines) + (gap + afont.size if author_line else 0)
-    y0 = (H - block_h) // 2
+    y0 = int(bt + (bh - block_h) / 2)
 
     # Draw text into its own layer so we can add a soft shadow under it.
     text = Image.new("RGBA", size, (0, 0, 0, 0))
@@ -113,7 +141,7 @@ def make_text_layer(size, quote: str, author: str, style: Style, out: Path) -> N
     y = y0
     for line in lines:
         w = td.textlength(line, font=font)
-        td.text(((W - w) / 2, y), line, font=font, fill=style.text_color + (255,))
+        td.text((cx - w / 2, y), line, font=font, fill=style.text_color + (255,))
         y += line_h
     if author_line:
         y += gap
@@ -121,7 +149,7 @@ def make_text_layer(size, quote: str, author: str, style: Style, out: Path) -> N
         spacing = afont.size * 0.12
         widths = [td.textlength(ch, font=afont) for ch in author_line]
         total = sum(widths) + spacing * (len(author_line) - 1)
-        x = (W - total) / 2
+        x = cx - total / 2
         for ch, cw in zip(author_line, widths):
             td.text((x, y), ch, font=afont, fill=style.text_color + (225,))
             x += cw + spacing
@@ -134,15 +162,17 @@ def make_text_layer(size, quote: str, author: str, style: Style, out: Path) -> N
     img.save(out)
 
 
-def make_dim_layer(size, style: Style, out: Path) -> None:
+def make_dim_layer(size, style: Style, out: Path, box=None) -> None:
     """A soft dark band behind the text plus a light vignette, so text stays readable."""
     W, H = size
+    bl, bt, br, bb = box or (0, 0, W, H)
+    cy = (bt + bb) / 2 / H  # vertical center of the text area, 0-1
     small = (W // 8, H // 8)
     mask = Image.new("L", small, 0)
     d = ImageDraw.Draw(mask)
     a = int(255 * style.dim)
     d.rectangle([0, 0, small[0], small[1]], fill=int(a * 0.45))
-    d.ellipse([-small[0] * 0.3, small[1] * 0.22, small[0] * 1.3, small[1] * 0.78], fill=a)
+    d.ellipse([-small[0] * 0.3, small[1] * (cy - 0.28), small[0] * 1.3, small[1] * (cy + 0.28)], fill=a)
     mask = mask.filter(ImageFilter.GaussianBlur(small[0] * 0.12)).resize(size, Image.BICUBIC)
     layer = Image.new("RGBA", size, (0, 0, 0, 255))
     layer.putalpha(mask)
@@ -157,18 +187,21 @@ def probe_duration(path: Path) -> float:
     return float(json.loads(r.stdout)["format"]["duration"])
 
 
-def render(clip_path: Path, quote: str, author: str, out: Path, fmt: str = "shorts",
-           duration: float = 12.0, music: Path | None = None, music_volume: float = 0.6,
+def render(clip_path: Path, quote: str, author: str, out: Path, platform: str = "youtube-shorts",
+           duration: float | None = None, music: Path | None = None, music_volume: float = 0.6,
            style: Style | None = None, work_dir: Path | None = None, fps: int = 30) -> Path:
     style = style or Style()
-    W, H = FORMATS[fmt]
+    plat = PLATFORMS[ALIASES.get(platform, platform)]
+    W, H = plat.size
+    box = safe_box(plat)
+    duration = duration or plat.duration
     work_dir = work_dir or out.parent
     work_dir.mkdir(parents=True, exist_ok=True)
     out.parent.mkdir(parents=True, exist_ok=True)
     text_png = work_dir / f"{out.stem}_text.png"
     dim_png = work_dir / f"{out.stem}_dim.png"
-    make_text_layer((W, H), quote, author, style, text_png)
-    make_dim_layer((W, H), style, dim_png)
+    make_text_layer((W, H), quote, author, style, text_png, box)
+    make_dim_layer((W, H), style, dim_png, box)
 
     D = duration
     clip_len = probe_duration(clip_path)

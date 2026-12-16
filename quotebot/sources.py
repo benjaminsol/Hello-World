@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import random
 import re
+import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -126,8 +127,25 @@ class LocalSource:
         files = [p for p in sorted(self.folder.rglob("*")) if p.suffix.lower() in VIDEO_EXTS]
         words = [w for w in re.split(r"\W+", query.lower()) if w]
         matching = [p for p in files if any(w in p.stem.lower() for w in words)] if words else []
-        return [Clip(provider=self.name, id=p.name, url=None, path=p, credit="", page_url="")
-                for p in (matching or files)]
+        clips = []
+        for p in (matching or files):
+            w, h = _probe_size(p)
+            clips.append(Clip(provider=self.name, id=p.name, url=None, path=p, width=w, height=h))
+        # Prefer clips already in the right shape; fall back to cropping any clip.
+        want_portrait = orientation == "portrait"
+        shaped = [c for c in clips if c.width and (c.height > c.width) == want_portrait]
+        return shaped or clips
+
+
+def _probe_size(path: Path) -> tuple[int, int]:
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                            "stream=width,height", "-of", "csv=p=0", str(path)],
+                           capture_output=True, text=True, check=True)
+        w, h = r.stdout.strip().split(",")[:2]
+        return int(w), int(h)
+    except Exception:
+        return 0, 0
 
 
 def build_sources(local_dir: str | None) -> list:

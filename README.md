@@ -18,10 +18,11 @@ title and description.
 ## Use
 
 ```bash
-python -m quotebot make                          # 1 Short, random quote + random landscape
+python -m quotebot make                          # 1 YouTube Short, random quote + random landscape
+python -m quotebot make --platform all           # same quote, one video per platform
+python -m quotebot make --platform youtube,tiktok,instagram-reels
 python -m quotebot make --count 5 --music music/ # 5 Shorts, random track from music/
 python -m quotebot make --query "misty forest" --duration 15
-python -m quotebot make --format landscape --duration 20
 python -m quotebot make --quote "Stay curious." --author "Ben"
 python -m quotebot quotes                        # list the quote library
 ```
@@ -29,6 +30,24 @@ python -m quotebot quotes                        # list the quote library
 Each video lands in `output/` with a `.txt` next to it holding the YouTube title,
 description, hashtags and footage credit. `output/state.json` remembers which
 quotes and clips were used so new videos don't repeat them.
+
+## Platforms
+
+Each platform gets its own size, default length and caption file. On vertical
+apps the quote is kept inside a "safe zone" so the app's buttons and captions
+don't cover it. When you render several platforms at once, vertical ones share a
+portrait clip and YouTube gets a landscape clip of the same scene search.
+
+| `--platform` | size | default length | notes |
+|---|---|---|---|
+| `youtube` | 1920x1080 | 20s | regular video, title + description |
+| `youtube-shorts` (default) | 1080x1920 | 12s | adds #shorts |
+| `tiktok` | 1080x1920 | 12s | extra bottom margin for captions |
+| `instagram-reels` | 1080x1920 | 12s | |
+| `instagram-feed` | 1080x1350 | 12s | 4:5 feed post |
+| `facebook-reels` | 1080x1920 | 12s | |
+
+Safe zone margins are approximate and live in `PLATFORMS` in `quotebot/render.py`.
 
 ## Music
 
@@ -51,8 +70,8 @@ copyright, and check attributions, since many popular quotes are misattributed.
 
 | flag | default | what it does |
 |---|---|---|
-| `--format` | `shorts` | `shorts` = 1080x1920, `landscape` = 1920x1080 |
-| `--duration` | 12 | seconds |
+| `--platform` | `youtube-shorts` | comma list, or `all` |
+| `--duration` | per platform | seconds |
 | `--dim` | 0.35 | how much to darken footage behind the text |
 | `--font` | Georgia/DejaVu Serif | quote font file |
 | `--music-volume` | 0.6 | music level |
