@@ -45,6 +45,15 @@ def test_save_markdown():
         assert "## Voiceover" in p.read_text()
 
 
+def test_video_timing():
+    import json
+    from scriptbot import video
+    s = json.loads((SAMPLES.parent / "examples" / "2026-12-16-tiktok-stop-what-you-re-doing.json").read_text())["script"]
+    shots = video.shots_from_script(s)
+    assert len(shots) == len(s["beats"]) + 2
+    assert abs(video.time_shots(shots, 30.0) - 30.0) < 0.5   # follows the recording length
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

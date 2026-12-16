@@ -1,0 +1,64 @@
+{
+  "script": {
+    "title": "Posture comes down to two points",
+    "platform": "tiktok",
+    "topic": "solar plexus to pubic symphysis",
+    "hook_pattern_used": "Simplify a big problem",
+    "structure_used": "Bold promise -> find the two points -> do it -> what happens -> CTA",
+    "target_length_s": 35,
+    "hook": "Forget everything you've been told about posture. Find these two points.",
+    "on_screen_hook_text": "Posture = 2 points",
+    "beats": [
+      {
+        "time": "3-11s",
+        "voiceover": "Point one: your solar plexus, right below your breastbone. Point two: your pubic symphysis, the hard bone at the front of your pelvis.",
+        "on_screen_text": "Solar plexus + front of pelvis",
+        "b_roll": "You touching each point on yourself, simple labels on screen"
+      },
+      {
+        "time": "11-21s",
+        "voiceover": "Now gently lengthen the space between them. Don't puff your chest. Don't suck in. Just let them move apart.",
+        "on_screen_text": "Lengthen the space between",
+        "b_roll": "Side view: slumped, then lengthening, slow motion"
+      },
+      {
+        "time": "21-31s",
+        "voiceover": "Feel your core switch on? Your lower back gets more room, your shoulders line up over your hips, and your head stacks on top. No forcing.",
+        "on_screen_text": "Core on. Back has room. Head stacks.",
+        "b_roll": "Side view with a vertical line showing ear, shoulder, hip"
+      }
+    ],
+    "cta": "Try it right now and tell me what you felt.",
+    "caption": "Good posture isn't a position. It's the space between two points. #transformationalmassage",
+    "hashtags": [
+      "transformationalmassage",
+      "posture",
+      "core",
+      "bodyawareness"
+    ],
+    "health_claims": [
+      {
+        "claim": "Lengthening the front of the torso engages the core muscles",
+        "basis": "Practitioner experience; consistent with basic anatomy of the abdominal wall",
+        "confidence": "opinion/experience"
+      },
+      {
+        "claim": "This can give the lower back more room and help the head stack over the spine",
+        "basis": "Practitioner and client experience",
+        "confidence": "opinion/experience"
+      }
+    ],
+    "safety_line": "",
+    "why_this_should_perform": "Makes an overwhelming topic (posture) feel like a two-step fix viewers can feel instantly, which drives comments."
+  },
+  "checks": {
+    "health": [],
+    "originality": [],
+    "pacing": {
+      "words": 89,
+      "estimated_seconds": 34,
+      "target_seconds": 35,
+      "ok": true
+    }
+  }
+}

@@ -20,7 +20,7 @@ SCRIPT_SCHEMA = obj({"scripts": arr(obj({
     "target_length_s": I,
     "hook": S,
     "on_screen_hook_text": S,
-    "beats": arr(obj({"time": S, "voiceover": S, "on_screen_text": S, "b_roll": S})),
+    "beats": arr(obj({"time": S, "voiceover": S, "on_screen_text": S, "b_roll": S, "stock_search": S})),
     "cta": S,
     "caption": S,
     "hashtags": arr(S),
@@ -122,7 +122,8 @@ def build_prompt(patterns: dict | None, stats: dict | None, platform: str, count
 (~{int(length_s * guardrails.WPS)} spoken words, hook included).
 {"Topic for all scripts: " + topic if topic else "Pick different topics and different hook patterns for each script, favouring the strongest patterns."}
 The hook must land in the first 2 seconds. Use beats with rough timestamps ("0-3s").
-b_roll: what to film or which stock clip to use for each beat.
+b_roll: what to film for each beat. stock_search: a 2-4 word stock-footage search for the
+same shot (e.g. "woman desk neck stretch"), used when no own clip exists.
 Hashtags: 3-6, niche relevant, no banned or misleading tags.""")
     if avoid_titles:
         parts.append("Already written, don't repeat these ideas: " + "; ".join(avoid_titles))

@@ -13,7 +13,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import analyze, collect_instagram, collect_youtube, importer, write
+from . import analyze, collect_instagram, collect_youtube, importer, video, write
 from .niches import BRANDS, NICHES
 from .store import Store
 
@@ -53,6 +53,16 @@ def main(argv=None):
     w.add_argument("--source", type=Path, help="write scripts from one piece of your own writing")
     w.add_argument("--dry-run", action="store_true")
 
+    v = sub.add_parser("video", help="turn a script (.json) into a video")
+    v.add_argument("script", type=Path, nargs="+", help="script .json file(s) from data/scripts/")
+    v.add_argument("--voiceover", type=Path, help="your recorded voiceover (mp3/m4a/wav)")
+    v.add_argument("--clips", help="folder of your own clips (name them 01_..., 02_... to set the order)")
+    v.add_argument("--music", type=Path, help="background music file (royalty free)")
+    v.add_argument("--music-volume", type=float, default=0.12)
+    v.add_argument("--preview", action="store_true", help="show the line to read on screen (default without --voiceover)")
+    v.add_argument("--platform", choices=sorted(video.FORMATS), help="override the script's platform")
+    v.add_argument("--out", type=Path, help="output file (single script only)")
+
     sub.add_parser("status", help="what's collected so far")
 
     args = ap.parse_args(argv)
@@ -90,6 +100,11 @@ def main(argv=None):
                           persona=args.persona, brand=BRANDS.get(args.brand), brand_key=args.brand,
                           source=args.source, dry_run=args.dry_run)
         print("\n".join(f"Wrote {p}" for p in paths))
+    elif args.cmd == "video":
+        for sp in args.script:
+            video.make(sp, out=args.out if len(args.script) == 1 else None, voiceover=args.voiceover,
+                       clips=args.clips, music=args.music, music_volume=args.music_volume,
+                       preview=args.preview, platform=args.platform)
     elif args.cmd == "status":
         posts = store.load()
         from collections import Counter

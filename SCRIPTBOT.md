@@ -84,6 +84,33 @@ phrase that also appears in a collected post.
 `--dry-run` on `analyze` or `write` saves the exact prompt to `data/prompts/` without
 calling Claude.
 
+## 4. Make the video
+
+Needs ffmpeg (`brew install ffmpeg` on a Mac).
+
+```bash
+# 1. Record-along preview: silent video, the line to read shown in yellow, timed at a natural pace
+python -m scriptbot video data/scripts/2026-12-16-tiktok-stop-what-you-re-doing.json --clips my_clips/
+
+# 2. Record your voiceover (phone voice memo is fine), then build the final video
+python -m scriptbot video data/scripts/2026-12-16-tiktok-stop-what-you-re-doing.json \
+    --clips my_clips/ --voiceover stop.m4a --music music/calm.mp3
+```
+
+Each part of the script (hook, each beat, call to action) becomes one shot with its
+on-screen text, kept clear of the app's buttons. With `--voiceover`, shot lengths follow
+your recording (split by how many words each part has), so read at a steady pace.
+
+Footage, in order of preference:
+1. Your own clips in `--clips`. Name them `01_...mp4`, `02_...mp4` to set which shot uses
+   which clip (1 = hook). Unnumbered clips are matched by words in the b-roll note.
+2. Stock b-roll from Pexels / Pixabay (set `PEXELS_API_KEY` and/or `PIXABAY_API_KEY`),
+   searched from each beat's `stock_search` / b-roll note. Credits are written to
+   `<video>.credits.txt`.
+
+Filming yourself demonstrating is the strongest option: platforms reward original footage
+and it shows the technique. Stock fills the gaps.
+
 ## Health accuracy
 
 Scripts follow massage scope of practice: no diagnosing, no cure/detox/alignment/weight

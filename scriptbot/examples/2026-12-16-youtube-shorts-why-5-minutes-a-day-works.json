@@ -1,0 +1,76 @@
+{
+  "script": {
+    "title": "Why 5 minutes a day works",
+    "platform": "youtube-shorts",
+    "topic": "5-minute body awareness practice, the three reasons",
+    "hook_pattern_used": "Numbered list",
+    "structure_used": "Bold claim -> the practice in one line -> 3 reasons -> payoff -> CTA",
+    "target_length_s": 45,
+    "hook": "Five minutes a day can change your relationship with your body. Here's why.",
+    "on_screen_hook_text": "5 min/day. 3 reasons it works.",
+    "beats": [
+      {
+        "time": "3-10s",
+        "voiceover": "The practice: five times a day, for one minute, stop. Check in with your body, let go of any tightness, and consciously relax.",
+        "on_screen_text": "5 x 1 minute: check in, let go, relax",
+        "b_roll": "Phone reminder pops up; you pause and breathe"
+      },
+      {
+        "time": "10-19s",
+        "voiceover": "One. It breaks the unconscious momentum of your day. Without it, most of us work straight through until our shoulders are up around our ears.",
+        "on_screen_text": "1. Breaks the momentum",
+        "b_roll": "Timelapse of a workday, posture slowly collapsing"
+      },
+      {
+        "time": "19-27s",
+        "voiceover": "Two. Body awareness is a skill. And like any skill, it takes practice. This is five reps a day.",
+        "on_screen_text": "2. Awareness is a skill",
+        "b_roll": "Hand resting on your own shoulder, noticing"
+      },
+      {
+        "time": "27-36s",
+        "voiceover": "Three. Relaxation is a skill too. The more you practice, the better you get. Over time you start catching tension before it turns into pain.",
+        "on_screen_text": "3. Relaxation is a skill",
+        "b_roll": "Slow exhale, shoulders dropping"
+      },
+      {
+        "time": "36-41s",
+        "voiceover": "This is the foundation of Transformational Massage. Awareness first.",
+        "on_screen_text": "Awareness first",
+        "b_roll": "You working on a client with slow elongating strokes"
+      }
+    ],
+    "cta": "Follow for more on how your body holds tension.",
+    "caption": "5 minutes a day, split into five 1-minute check-ins. Three reasons it works.",
+    "hashtags": [
+      "transformationalmassage",
+      "bodyawareness",
+      "posture",
+      "shorts"
+    ],
+    "health_claims": [
+      {
+        "claim": "Body awareness and relaxation improve with practice",
+        "basis": "Skill-learning and relaxation training research; practitioner experience",
+        "confidence": "some evidence"
+      },
+      {
+        "claim": "Regular check-ins can help people notice tension before it becomes painful",
+        "basis": "Practitioner and client experience",
+        "confidence": "opinion/experience"
+      }
+    ],
+    "safety_line": "",
+    "why_this_should_perform": "Big-promise hook backed immediately by a simple, credible list; list format holds attention to the end."
+  },
+  "checks": {
+    "health": [],
+    "originality": [],
+    "pacing": {
+      "words": 123,
+      "estimated_seconds": 47,
+      "target_seconds": 45,
+      "ok": true
+    }
+  }
+}
