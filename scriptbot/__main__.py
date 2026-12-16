@@ -60,6 +60,7 @@ def main(argv=None):
     v.add_argument("--music", type=Path, help="background music file (royalty free)")
     v.add_argument("--music-volume", type=float, default=0.12)
     v.add_argument("--preview", action="store_true", help="show the line to read on screen (default without --voiceover)")
+    v.add_argument("--clean", action="store_true", help="without a voiceover: silent video with no reading line")
     v.add_argument("--platform", choices=sorted(video.FORMATS), help="override the script's platform")
     v.add_argument("--out", type=Path, help="output file (single script only)")
 
@@ -104,7 +105,7 @@ def main(argv=None):
         for sp in args.script:
             video.make(sp, out=args.out if len(args.script) == 1 else None, voiceover=args.voiceover,
                        clips=args.clips, music=args.music, music_volume=args.music_volume,
-                       preview=args.preview, platform=args.platform)
+                       preview=args.preview, platform=args.platform, clean=args.clean)
     elif args.cmd == "status":
         posts = store.load()
         from collections import Counter

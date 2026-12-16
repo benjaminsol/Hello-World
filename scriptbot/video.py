@@ -129,7 +129,10 @@ def text_layer(size, safe, shot: Shot, preview: bool, out: Path):
     d = ImageDraw.Draw(img)
     cx, max_w = (l + W - r) / 2, (W - r - l) * 0.9
     if shot.on_screen:
-        _boxed_text(d, shot.on_screen, _font(int(W * 0.062)), cx, t + (H - t - b) * 0.08,
+        size = int(W * 0.062)
+        while size > W * 0.042 and len(_wrap(d, shot.on_screen, _font(size), max_w)) > 3:
+            size -= 4   # long text: shrink rather than push into the picture
+        _boxed_text(d, shot.on_screen, _font(size), cx, t + (H - t - b) * 0.04,
                     max_w, (255, 255, 255, 255), (0, 0, 0, 165))
     if preview:
         f = _font(int(W * 0.04))
@@ -193,7 +196,7 @@ def pick_clips(shots, clips_dir: str | None, orientation: str, size, cache: Path
 
 def make(script_path: Path, out: Path | None = None, voiceover: Path | None = None,
          clips: str | None = None, music: Path | None = None, music_volume: float = 0.12,
-         preview: bool = False, platform: str | None = None, log=print) -> Path:
+         preview: bool = False, platform: str | None = None, clean: bool = False, log=print) -> Path:
     data = json.loads(Path(script_path).read_text())
     s = data.get("script", data)
     plat = platform or s["platform"]
@@ -202,10 +205,10 @@ def make(script_path: Path, out: Path | None = None, voiceover: Path | None = No
     shots = shots_from_script(s)
     vo_len = probe_duration(voiceover) if voiceover else None
     total = time_shots(shots, vo_len)
-    preview = preview or not voiceover
+    preview = preview or not (voiceover or clean)
     if out is None:
         base = Path(script_path).with_suffix("")
-        out = base.parent / (base.name + ("-preview" if not voiceover else "") + ".mp4")
+        out = base.parent / (base.name + ("-preview" if preview else "-silent" if not voiceover else "") + ".mp4")
     log(f"{s['title']}: {len(shots)} shots, {total:.0f}s, {size[0]}x{size[1]}")
 
     with tempfile.TemporaryDirectory() as td:

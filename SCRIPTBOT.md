@@ -108,6 +108,11 @@ Footage, in order of preference:
    searched from each beat's `stock_search` / b-roll note. Credits are written to
    `<video>.credits.txt`.
 
+3. Animated graphics made in code. `python -m scriptbot.motion.psoas OUT --script <json>`
+   draws the psoas explainer (anatomy, finding it, leg-raise check, breathing, safety)
+   as numbered clips for `--clips OUT`. `--clean` gives a silent version without the
+   reading line.
+
 Filming yourself demonstrating is the strongest option: platforms reward original footage
 and it shows the technique. Stock fills the gaps.
 
