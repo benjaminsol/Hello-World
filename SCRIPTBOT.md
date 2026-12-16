@@ -63,6 +63,14 @@ The technique profile (description, key ideas, content pillars, CTAs, how to tal
 alignment results) lives in `BRANDS` in `scriptbot/niches.py`. Edit it there as your
 wording evolves.
 
+Your own writing goes in `scriptbot/brand_material/transformational/` (one file per
+piece). The writer reads all of it and may reuse your wording. To build scripts from one
+piece only:
+
+```bash
+python -m scriptbot write --source scriptbot/brand_material/transformational/posture-two-points.md --count 4
+```
+
 Platforms: `tiktok` (35s), `instagram` (30s), `facebook` (40s), `youtube-shorts` (40s),
 `youtube` (4 min). Override with `--length`. Scripts land in `data/scripts/` as Markdown
 (read the **Voiceover** section straight off your phone) plus JSON. Titles already written

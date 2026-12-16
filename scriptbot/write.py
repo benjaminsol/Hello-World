@@ -64,18 +64,37 @@ Content pillars to rotate through:
 Tie whatever trending topic or hook you use back to this approach, so a viewer finishes
 knowing what makes {name} different. Mention it by name at least once, naturally.
 CTA ideas: {ctas}. Always include #{tag} in hashtags.
-How to talk about results: {wording}"""
+How to talk about results: {wording}{material}"""
+
+MATERIAL_BLOCK = """
+
+The creator's own writing is below. It is theirs, so you may reuse its phrasing and
+build on its ideas freely (the originality rules apply only to other creators).
+{texts}"""
+
+MATERIAL_DIR = Path(__file__).parent / "brand_material"
 
 
-def brand_block(brand: dict | None) -> str:
+def load_material(brand_key: str | None, source: Path | None = None) -> list[tuple[str, str]]:
+    if source:
+        return [(source.name, source.read_text())]
+    folder = MATERIAL_DIR / (brand_key or "")
+    if not brand_key or not folder.is_dir():
+        return []
+    return [(f.name, f.read_text()) for f in sorted(folder.iterdir()) if f.suffix in (".md", ".txt")]
+
+
+def brand_block(brand: dict | None, material: list[tuple[str, str]] = ()) -> str:
     if not brand:
         return ""
+    mat = (MATERIAL_BLOCK.format(texts="\n\n".join(f"<material file=\"{n}\">\n{t.strip()}\n</material>"
+                                                    for n, t in material)) if material else "")
     return BRAND_BLOCK.format(
         name=brand["name"], approach=brand["approach"],
         key_ideas="\n".join(f"- {k}" for k in brand["key_ideas"]),
         pillars="\n".join(f"- {k}" for k in brand["pillars"]),
         ctas="; ".join(brand["cta_ideas"]), tag=brand["hashtags"][0],
-        wording=brand["wording_rules"])
+        wording=brand["wording_rules"], material=mat)
 
 
 def _recent_titles(out_dir: Path, n: int = 40) -> list[str]:
@@ -150,13 +169,17 @@ def to_markdown(s: dict, checks: dict) -> str:
 
 def run(*, patterns: dict | None, stats: dict | None, posts, niche: dict, out_dir: Path,
         platform: str, count: int, length_s: int | None, topic: str | None, persona: str | None,
-        brand: dict | None = None, dry_run: bool = False) -> list[Path]:
+        brand: dict | None = None, brand_key: str | None = None, source: Path | None = None,
+        dry_run: bool = False) -> list[Path]:
     length_s = length_s or PLATFORM_LENGTH.get(platform, 35)
     prompt = build_prompt(patterns, stats, platform, count, length_s, topic, niche,
                           _recent_titles(out_dir), brand)
     persona = persona or (brand or {}).get("persona") or "a massage therapist and wellness creator"
     system = SYSTEM.format(persona=persona, label=niche["label"], scope=niche["scope_notes"],
-                           brand_block=brand_block(brand))
+                           brand_block=brand_block(brand, load_material(brand_key, source)))
+    if source:
+        prompt += (f"\n\nBuild every script on the creator's piece \"{source.name}\": different "
+                   "hooks, angles and lengths of the same idea, keeping its strongest lines.")
     result = llm.structured(system, prompt, SCRIPT_SCHEMA,
                             dry_run_path=(out_dir / "prompts" / "write_prompt.md") if dry_run else None)
     if result is None:

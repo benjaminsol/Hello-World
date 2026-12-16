@@ -50,6 +50,7 @@ def main(argv=None):
     w.add_argument("--brand", default="transformational", choices=sorted(BRANDS) + ["none"],
                    help="technique every script promotes (default: transformational; 'none' for general scripts)")
     w.add_argument("--persona", help="who is speaking (default comes from the brand profile)")
+    w.add_argument("--source", type=Path, help="write scripts from one piece of your own writing")
     w.add_argument("--dry-run", action="store_true")
 
     sub.add_parser("status", help="what's collected so far")
@@ -86,7 +87,8 @@ def main(argv=None):
         paths = write.run(patterns=store.read_json("patterns.json"), stats=store.read_json("stats.json"),
                           posts=store.load(), niche=niche, out_dir=store.dir, platform=args.platform,
                           count=args.count, length_s=args.length, topic=args.topic,
-                          persona=args.persona, brand=BRANDS.get(args.brand), dry_run=args.dry_run)
+                          persona=args.persona, brand=BRANDS.get(args.brand), brand_key=args.brand,
+                          source=args.source, dry_run=args.dry_run)
         print("\n".join(f"Wrote {p}" for p in paths))
     elif args.cmd == "status":
         posts = store.load()

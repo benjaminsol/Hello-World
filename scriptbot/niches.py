@@ -60,6 +60,8 @@ BRANDS = {
             "What a Transformational Massage session feels like, from the client's side",
             "Contrast: 'deeper is better' / 'crush the knot' vs creating space and elongation",
             "A 30-60 second awareness or elongation exercise viewers can try at home",
+            "The 5-minute body awareness practice (five 1-minute check-ins a day): teach it, do it live, or explain why it works",
+            "Posture as a relationship, not a position: lengthen the space between solar plexus and pubic symphysis (Feldenkrais: act-ure, not posture)",
             "Client transformation story with a [your client story] slot (with consent, no names)",
             "Who this work is for and who should see a doctor or PT first",
         ],
