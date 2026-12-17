@@ -2,7 +2,7 @@
 
   python -m scriptbot.motion.psoas OUT_DIR [--script path/to/script.json]
 
-Writes 01_hook.mp4 ... 07_safety.mp4, one per shot, sized for vertical video, with the
+Writes 01_hook.mp4 ... 08_safety.mp4, one per shot, sized for vertical video, with the
 top and bottom of the frame left clear for on-screen text and app buttons. Feed the
 folder to `python -m scriptbot video ... --clips OUT_DIR`. Each clip animates, then holds,
 and is longer than needed so it can be trimmed to your voiceover. Swap any shot for your
@@ -330,14 +330,99 @@ def scene_safety(t, dur):
     return img
 
 
+# ---------- side view: standing -> sitting, psoas shortens ----------
+
+def _bone(d, a, b, w):
+    d.line([a, b], fill=BONE, width=w)
+    for p in (a, b):
+        d.ellipse([p[0] - w * 0.6, p[1] - w * 0.6, p[0] + w * 0.6, p[1] + w * 0.6], fill=BONE)
+
+
+def scene_sit(t, dur):
+    img = background().convert("RGBA")
+    d = ImageDraw.Draw(img)
+    floor, femur, tibia, lumbar = 1560, 290, 270, 290
+    k = seg(t, 0.3, 2.2)                            # 0 standing -> 1 seated
+    theta = math.radians(88 * k)                    # hip flexion
+    ankle = (650, floor - 20)
+    hip = (ankle[0] - femur * math.sin(theta), floor - 20 - tibia - femur * math.cos(theta))
+    knee = (hip[0] + femur * math.sin(theta), hip[1] + femur * math.cos(theta))
+    hx, hy = hip
+    # floor and stool (stool slides in as they sit)
+    d.rectangle([80, floor, 1000, floor + 12], fill=(40, 80, 84))
+    sa = seg(t, 0.1, 1.4)
+    if sa:
+        seat_y = floor - 20 - tibia + 30
+        sx = 650 - femur - 70 + (1 - sa) * -260
+        col = tuple(int(c * sa + b * (1 - sa)) for c, b in zip((70, 110, 115), BG_BOT))
+        d.rounded_rectangle([sx - 40, seat_y, sx + 190, seat_y + 26], radius=10, fill=col)
+        d.rectangle([sx - 20, seat_y + 26, sx - 4, floor], fill=col)
+        d.rectangle([sx + 154, seat_y + 26, sx + 170, floor], fill=col)
+    # leg bones
+    _bone(d, knee, ankle, 30)
+    d.ellipse([ankle[0] - 22, ankle[1] - 12, ankle[0] + 70, ankle[1] + 18], fill=BONE)   # foot
+    _bone(d, hip, knee, 38)
+    # pelvis (side view blade around the hip joint)
+    d.polygon([(hx - 95, hy - 120), (hx + 10, hy - 150), (hx + 70, hy - 60), (hx + 40, hy + 30),
+               (hx - 30, hy + 50), (hx - 90, hy - 20)], fill=BONE, outline=BONE_EDGE)
+    d.ellipse([hx - 30, hy - 30, hx + 30, hy + 30], fill=BONE_EDGE)                       # hip socket
+    d.ellipse([hx - 22, hy - 22, hx + 22, hy + 22], fill=BONE)                            # femoral head
+    # lumbar spine: five vertebral bodies above the pelvis, slight curve
+    verts = []
+    for i in range(5):
+        vy = hy - 150 - i * (lumbar / 5)
+        vx = hx - 60 + 10 * math.sin(i / 4 * math.pi)
+        verts.append((vx, vy))
+        d.rounded_rectangle([vx - 32, vy - 24, vx + 32, vy + 24], radius=10, fill=BONE, outline=BONE_EDGE, width=3)
+        d.polygon([(vx - 30, vy - 8), (vx - 75, vy - 2), (vx - 30, vy + 12)], fill=BONE_EDGE)  # spinous process
+    # two thoracic vertebrae with the lowest ribs curving forward and down
+    tx, ty = verts[-1][0], verts[-1][1]
+    for j in (1, 2):
+        vy = ty - j * (lumbar / 5)
+        d.rounded_rectangle([tx - 30, vy - 22, tx + 30, vy + 22], radius=10, fill=BONE, outline=BONE_EDGE, width=3)
+        x0, y0 = tx + 20, vy
+        d.line([(x0, y0), (x0 + 70, y0 - 6), (x0 + 140, y0 + 22), (x0 + 185, y0 + 75)],
+               fill=BONE, width=12, joint="curve")
+    # psoas: front of lumbar spine -> over the front of the pelvis -> lesser trochanter
+    lt = (hx + 80 * math.sin(theta) - 16 * math.cos(theta), hy + 80 * math.cos(theta) + 16 * math.sin(theta))
+    path = [(verts[-1][0] + 44, verts[-1][1]), (verts[2][0] + 50, verts[2][1]),
+            (verts[0][0] + 54, verts[0][1] + 20), (hx + 66, hy - 40), lt]
+    length = sum(math.dist(a, b) for a, b in zip(path, path[1:]))
+    rest = 560.0
+    width = int(26 * (rest / length) ** 1.6)
+    glow = 0.15 + 0.35 * k
+    col = tuple(int(a + (b - a) * glow) for a, b in zip(MUSCLE, MUSCLE_HI))
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(layer).line(path, fill=col + (235,), width=width, joint="curve")
+    if k > 0.3:
+        img.alpha_composite(layer.filter(ImageFilter.GaussianBlur(12)))
+    img.alpha_composite(layer)
+    d = ImageDraw.Draw(img)
+    # length readout
+    a1, a2 = 1 - seg(t, 1.4, 1.8), seg(t, 1.8, 2.2)
+    label(d, "standing: psoas long", (540, 1660), anchor="mm", size=44, fill=SOFT, alpha=a1)
+    label(d, "sitting: psoas short", (540, 1660), anchor="mm", size=48, fill=MUSCLE_HI, alpha=a2)
+    if t > 2.3:   # 'all day' clock ticking round
+        ca = seg(t, 2.3, 2.8)
+        cx, cy, r = 860, 760, 70
+        ring = tuple(int(c * ca + b * (1 - ca)) for c, b in zip(INK, BG_BOT))
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=ring, width=6)
+        ang = (t - 2.3) * 2.2
+        d.line([(cx, cy), (cx + 50 * math.sin(ang), cy - 50 * math.cos(ang))], fill=ring, width=6)
+        d.line([(cx, cy), (cx + 32 * math.sin(ang / 12), cy - 32 * math.cos(ang / 12))], fill=ring, width=8)
+        label(d, "all day", (cx, cy + r + 40), anchor="mm", size=38, fill=SOFT, alpha=ca)
+    return img.convert("RGB")
+
+
 SCENES = [
     ("01_hook", lambda t, d: scene_anatomy(t, d, "hook")),
     ("02_psoas_path", lambda t, d: scene_anatomy(t, d, "labels")),
-    ("03_deep_muscle_lock", lambda t, d: scene_anatomy(t, d, "lock")),
-    ("04_find_it", scene_find),
-    ("05_raise_check", scene_raise),
-    ("06_breathe_hold", scene_breathe),
-    ("07_safety", scene_safety),
+    ("03_sit_all_day", scene_sit),
+    ("04_deep_muscle_lock", lambda t, d: scene_anatomy(t, d, "lock")),
+    ("05_find_it", scene_find),
+    ("06_raise_check", scene_raise),
+    ("07_breathe_hold", scene_breathe),
+    ("08_safety", scene_safety),
 ]
 
 

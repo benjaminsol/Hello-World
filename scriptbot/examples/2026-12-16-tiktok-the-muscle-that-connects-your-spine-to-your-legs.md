@@ -1,13 +1,14 @@
 # The muscle that connects your spine to your legs
 
 **Platform:** tiktok · **Length:** ~75s (208 words, reads in ~80s) · **Topic:** psoas as a deep muscle lock
-**Hook pattern:** Surprising fact · **Structure:** Fact -> why it matters -> find it -> confirm it -> hold and release -> safety -> CTA
+**Hook pattern:** Surprising fact · **Structure:** Fact -> anatomy -> sitting shortens it -> why it matters -> find it -> confirm it -> hold and release -> safety -> CTA
 
 ## Voiceover (read this)
 
 **HOOK:** Just one muscle connects the bones of your lower back to your legs.
 
-It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the top of your thigh bone. Sit all day and it stays short.
+It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the top of your thigh bone.
+Sit all day and it stays short.
 When it can't lengthen, your hips and lower back have to work around it. That's why I call it a deep muscle lock. And you can release it yourself.
 Lie on your back, knees bent. Find the bony point at the front of your hip. Move about two inches in toward your belly button. On an exhale, slowly sink your fingertips in.
 Now slightly raise that leg. If you're on your psoas, you'll feel it contract under your fingers. Don't feel it? Shift your fingers a little and try again. Then set the leg down and let it relax.
@@ -22,7 +23,8 @@ _Feel a pulse? Move your fingers slightly. Skip this if you're pregnant, recentl
 | time | voiceover | on-screen text | b-roll |
 |---|---|---|---|
 | 0-2s | Just one muscle connects the bones of your lower back to your legs. | 1 muscle links low back to legs | |
-| 3-10s | It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the top of your thigh bone. Sit all day and it stays short. | Meet your psoas | Anatomy graphic of the psoas, or tracing its path on your own body |
+| 3-10s | It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the top of your thigh bone. | Meet your psoas | Anatomy graphic of the psoas, or tracing its path on your own body |
+| 9-12s | Sit all day and it stays short. | Sit all day = short psoas | Animated skeleton moving from standing to sitting, psoas shortening |
 | 10-18s | When it can't lengthen, your hips and lower back have to work around it. That's why I call it a deep muscle lock. And you can release it yourself. | A deep muscle lock you can release | Person standing up stiffly from a desk |
 | 18-30s | Lie on your back, knees bent. Find the bony point at the front of your hip. Move about two inches in toward your belly button. On an exhale, slowly sink your fingertips in. | Hip bone, 2 inches in, sink on the exhale | You on a mat demonstrating hand placement, top-down shot |
 | 30-38s | Now slightly raise that leg. If you're on your psoas, you'll feel it contract under your fingers. Don't feel it? Shift your fingers a little and try again. Then set the leg down and let it relax. | Raise the leg slightly. Feel it contract? You found it. | Close-up: foot lifting slightly, fingers staying in place |

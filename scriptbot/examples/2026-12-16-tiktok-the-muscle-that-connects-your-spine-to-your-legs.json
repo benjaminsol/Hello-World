@@ -4,17 +4,24 @@
     "platform": "tiktok",
     "topic": "psoas as a deep muscle lock",
     "hook_pattern_used": "Surprising fact",
-    "structure_used": "Fact -> why it matters -> find it -> confirm it -> hold and release -> safety -> CTA",
+    "structure_used": "Fact -> anatomy -> sitting shortens it -> why it matters -> find it -> confirm it -> hold and release -> safety -> CTA",
     "target_length_s": 75,
     "hook": "Just one muscle connects the bones of your lower back to your legs.",
     "on_screen_hook_text": "1 muscle links low back to legs",
     "beats": [
       {
         "time": "3-10s",
-        "voiceover": "It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the top of your thigh bone. Sit all day and it stays short.",
+        "voiceover": "It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the top of your thigh bone.",
         "on_screen_text": "Meet your psoas",
         "b_roll": "Anatomy graphic of the psoas, or tracing its path on your own body",
         "stock_search": "psoas anatomy"
+      },
+      {
+        "time": "9-12s",
+        "voiceover": "Sit all day and it stays short.",
+        "on_screen_text": "Sit all day = short psoas",
+        "b_roll": "Animated skeleton moving from standing to sitting, psoas shortening",
+        "stock_search": "person sitting down chair"
       },
       {
         "time": "10-18s",
