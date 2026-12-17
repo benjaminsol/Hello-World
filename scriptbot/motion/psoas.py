@@ -162,7 +162,7 @@ def scene_anatomy(t, dur, mode):
         for i, (txt, anchor_pt, text_pt) in enumerate([
                 ("lower spine", (632, 650 + oy), (760, 600 + oy)),
                 ("pelvis", (440, 960 + oy), (240, 900 + oy)),
-                ("medial femur", (668, 1185 + oy), (720, 1320 + oy))]):
+                ("medial femur", (668, 1185 + oy), (765, 1320 + oy))]):
             a = seg(t, 0.4 + i * 1.2, 1.0 + i * 1.2)
             left = text_pt[0] < 540
             leader(d, anchor_pt, (text_pt[0] + (12 if left else -12), text_pt[1]), a)
