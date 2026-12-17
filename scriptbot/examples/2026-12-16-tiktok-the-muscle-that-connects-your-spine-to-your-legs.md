@@ -7,7 +7,7 @@
 
 **HOOK:** Just one muscle connects the bones of your lower back to your legs.
 
-It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the top of your thigh bone.
+It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the medial aspect of your femur.
 Sit all day and it stays short.
 When it can't lengthen, your hips and lower back have to work around it. That's why I call it a deep muscle lock. And you can release it yourself.
 Lie on your back, knees bent. Find the bony point at the front of your hip. Move about two inches in toward your belly button. On an exhale, slowly sink your fingertips in.
@@ -23,7 +23,7 @@ _Feel a pulse? Move your fingers slightly. Skip this if you're pregnant, recentl
 | time | voiceover | on-screen text | b-roll |
 |---|---|---|---|
 | 0-2s | Just one muscle connects the bones of your lower back to your legs. | 1 muscle links low back to legs | |
-| 3-10s | It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the top of your thigh bone. | Meet your psoas | Anatomy graphic of the psoas, or tracing its path on your own body |
+| 3-10s | It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the medial aspect of your femur. | Meet your psoas | Anatomy graphic of the psoas, or tracing its path on your own body |
 | 9-12s | Sit all day and it stays short. | Sit all day = short psoas | Animated skeleton moving from standing to sitting, psoas shortening |
 | 10-18s | When it can't lengthen, your hips and lower back have to work around it. That's why I call it a deep muscle lock. And you can release it yourself. | A deep muscle lock you can release | Person standing up stiffly from a desk |
 | 18-30s | Lie on your back, knees bent. Find the bony point at the front of your hip. Move about two inches in toward your belly button. On an exhale, slowly sink your fingertips in. | Hip bone, 2 inches in, sink on the exhale | You on a mat demonstrating hand placement, top-down shot |
@@ -32,7 +32,7 @@ _Feel a pulse? Move your fingers slightly. Skip this if you're pregnant, recentl
 
 ## Caption
 
-Your psoas is the only muscle linking your lumbar spine to your thigh bones. Here's how to find it and help it release, gently.
+Your psoas is the only muscle linking your lumbar spine to the inside of your femur. Here's how to find it and help it release, gently.
 
 #transformationalmassage #psoas #hipflexors #lowerbackpain #mobility
 
