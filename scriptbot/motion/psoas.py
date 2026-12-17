@@ -160,9 +160,9 @@ def scene_anatomy(t, dur, mode):
         draw_psoas(img, reveal=1, glow=0.2, oy=oy)
         d = ImageDraw.Draw(img)
         for i, (txt, anchor_pt, text_pt) in enumerate([
-                ("lower spine", (632, 650 + oy), (790, 600 + oy)),
+                ("lower spine", (632, 650 + oy), (760, 600 + oy)),
                 ("pelvis", (440, 960 + oy), (240, 900 + oy)),
-                ("medial femur", (668, 1185 + oy), (790, 1320 + oy))]):
+                ("medial femur", (668, 1185 + oy), (720, 1320 + oy))]):
             a = seg(t, 0.4 + i * 1.2, 1.0 + i * 1.2)
             left = text_pt[0] < 540
             leader(d, anchor_pt, (text_pt[0] + (12 if left else -12), text_pt[1]), a)
