@@ -1,0 +1,53 @@
+{
+  "script": {
+    "title": "One-minute check-in (do it with me)",
+    "platform": "instagram",
+    "topic": "5-minute body awareness practice, follow-along",
+    "hook_pattern_used": "Follow-along / do it with me",
+    "structure_used": "Invite -> guided minute -> payoff -> CTA",
+    "target_length_s": 45,
+    "hook": "Give me one minute. Let's check in with your body together.",
+    "on_screen_hook_text": "Do this with me (1 min)",
+    "beats": [
+      {
+        "time": "3-13s",
+        "voiceover": "Wherever you are, pause. Take one slow breath. Start at the top. Is your forehead tight? Your jaw? Let it soften.",
+        "on_screen_text": "Forehead. Jaw. Soften.",
+        "b_roll": "Calm close-up of your face, eyes closing; soft natural light"
+      },
+      {
+        "time": "13-25s",
+        "voiceover": "Now your shoulders. Are they creeping toward your ears? Let them drop. Feel your hands. Unclench them. Notice your belly. Let it move when you breathe.",
+        "on_screen_text": "Shoulders down. Hands open. Belly soft.",
+        "b_roll": "Shoulders dropping, hands unclenching, slow breath"
+      },
+      {
+        "time": "25-38s",
+        "voiceover": "Last one. Feel for any spot still holding on. Don't force it. Just notice it, and let it go as much as it wants to. That's the whole practice.",
+        "on_screen_text": "Notice. Let go.",
+        "b_roll": "Wide shot, you sitting still, one long exhale"
+      }
+    ],
+    "cta": "Do this five times today. Save it so you can come back to it.",
+    "caption": "A 1-minute check-in. Do it five times a day and that's 5 minutes that change how you relate to your body. #transformationalmassage",
+    "hashtags": [
+      "transformationalmassage",
+      "bodyawareness",
+      "relaxation",
+      "selfcare"
+    ],
+    "health_claims": [],
+    "safety_line": "",
+    "why_this_should_perform": "Follow-along format drives full watch-through and saves, and it shows the practice rather than describing it."
+  },
+  "checks": {
+    "health": [],
+    "originality": [],
+    "pacing": {
+      "words": 101,
+      "estimated_seconds": 39,
+      "target_seconds": 45,
+      "ok": true
+    }
+  }
+}

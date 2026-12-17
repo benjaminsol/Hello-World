@@ -1,0 +1,73 @@
+{
+  "script": {
+    "title": "What's a deep muscle lock?",
+    "platform": "instagram",
+    "topic": "deep muscle locks explained",
+    "hook_pattern_used": "Curiosity / define a term",
+    "structure_used": "Question -> definition -> two examples -> payoff -> CTA",
+    "target_length_s": 40,
+    "hook": "Not every tight muscle matters equally. Some decide how a whole region works.",
+    "on_screen_hook_text": "Some muscles run the show",
+    "beats": [
+      {
+        "time": "3-11s",
+        "voiceover": "I call them deep muscle locks. Because of where they attach, they determine whether the whole system can function well or not.",
+        "on_screen_text": "Deep muscle locks",
+        "b_roll": "Anatomy illustration zooming in on the hip and shoulder",
+        "stock_search": "anatomy muscles illustration"
+      },
+      {
+        "time": "11-20s",
+        "voiceover": "Your psoas runs from your lower spine to your thigh bone. It's the lock for your lower back and pelvis. Your subscapularis, under your shoulder blade, is the lock for your shoulder.",
+        "on_screen_text": "Psoas = hips + low back. Subscapularis = shoulder.",
+        "b_roll": "You pointing to the front of the hip, then the back of the shoulder blade",
+        "stock_search": "massage therapist shoulder"
+      },
+      {
+        "time": "20-31s",
+        "voiceover": "When a lock loses its ability to lengthen, the whole region works around it. Release it, and in Transformational Massage, that's where clients notice the biggest change in how they move.",
+        "on_screen_text": "Release the lock, free the region",
+        "b_roll": "Client moving freely after a session",
+        "stock_search": "woman stretching arms morning"
+      }
+    ],
+    "cta": "Follow for a deep dive on each one.",
+    "caption": "Deep muscle locks: the few muscles that decide how a whole region moves. Psoas and subscapularis are two of the big ones.",
+    "hashtags": [
+      "transformationalmassage",
+      "psoas",
+      "shoulder",
+      "anatomy",
+      "massagetherapy"
+    ],
+    "health_claims": [
+      {
+        "claim": "The psoas attaches the lumbar spine to the femur; the subscapularis attaches the shoulder blade to the humerus",
+        "basis": "Standard anatomy",
+        "confidence": "well established"
+      },
+      {
+        "claim": "Restricted extensibility in these muscles can limit movement in their region",
+        "basis": "Functional anatomy; practitioner experience",
+        "confidence": "some evidence"
+      },
+      {
+        "claim": "Releasing them produces the biggest changes clients notice",
+        "basis": "Practitioner experience",
+        "confidence": "opinion/experience"
+      }
+    ],
+    "safety_line": "",
+    "why_this_should_perform": "Introduces an ownable term, gives two concrete examples, and sets up a series (follow for each one)."
+  },
+  "checks": {
+    "health": [],
+    "originality": [],
+    "pacing": {
+      "words": 106,
+      "estimated_seconds": 41,
+      "target_seconds": 40,
+      "ok": true
+    }
+  }
+}

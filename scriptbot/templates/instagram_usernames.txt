@@ -1,0 +1,2 @@
+# One Instagram Business/Creator username per line (no @ needed). Lines starting with # are ignored.
+# Build this list from Instagram search, hashtag pages, or a licensed analytics tool's top-creator list.

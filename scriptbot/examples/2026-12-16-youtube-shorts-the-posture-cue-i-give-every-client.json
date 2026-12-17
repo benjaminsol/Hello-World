@@ -1,0 +1,65 @@
+{
+  "script": {
+    "title": "The posture cue I give every client",
+    "platform": "youtube-shorts",
+    "topic": "solar plexus to pubic symphysis, sitting / standing / walking",
+    "hook_pattern_used": "Insider / therapist secret",
+    "structure_used": "Insider hook -> cue -> three situations -> why it works -> CTA",
+    "target_length_s": 45,
+    "hook": "This is the one posture cue I give almost every client.",
+    "on_screen_hook_text": "My #1 posture cue",
+    "beats": [
+      {
+        "time": "3-11s",
+        "voiceover": "Find your solar plexus, just under your breastbone. Then your pubic symphysis, the hard bone at the front of your pelvis. Lengthen the space between them.",
+        "on_screen_text": "Solar plexus <-> pubic symphysis",
+        "b_roll": "Front and side view, you marking both points"
+      },
+      {
+        "time": "11-25s",
+        "voiceover": "Sitting: you'll stop collapsing into your lower back. Standing: your shoulders settle over your hips. Walking: you feel lighter, like your head is floating on top.",
+        "on_screen_text": "Sitting. Standing. Walking.",
+        "b_roll": "Three quick clips: at a desk, standing in line, walking outside"
+      },
+      {
+        "time": "25-37s",
+        "voiceover": "It works because it's a relationship, not a position. You activate your core, create space in the lumbar spine, and let the rest of the structure line up on its own.",
+        "on_screen_text": "A relationship, not a position",
+        "b_roll": "Slow side view, posture reorganizing"
+      },
+      {
+        "time": "37-42s",
+        "voiceover": "That's the heart of Transformational Massage. Create space, and the body finds its way.",
+        "on_screen_text": "Create space",
+        "b_roll": "Elongation work on a client's back"
+      }
+    ],
+    "cta": "Follow for more on how your body holds itself.",
+    "caption": "The posture cue I give almost every client, and how to use it sitting, standing and walking.",
+    "hashtags": [
+      "transformationalmassage",
+      "posture",
+      "backpain",
+      "shorts"
+    ],
+    "health_claims": [
+      {
+        "claim": "Lengthening between solar plexus and pubic symphysis activates the core and creates space in the lumbar area",
+        "basis": "Practitioner experience",
+        "confidence": "opinion/experience"
+      }
+    ],
+    "safety_line": "If you have back pain that is sharp, spreading, or not improving, see a doctor or physical therapist.",
+    "why_this_should_perform": "Insider hook, three real-life situations viewers recognize, and a clear tie to the technique's core idea."
+  },
+  "checks": {
+    "health": [],
+    "originality": [],
+    "pacing": {
+      "words": 135,
+      "estimated_seconds": 52,
+      "target_seconds": 45,
+      "ok": true
+    }
+  }
+}

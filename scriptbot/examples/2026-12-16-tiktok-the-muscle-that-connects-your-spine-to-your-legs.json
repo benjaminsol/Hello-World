@@ -1,0 +1,99 @@
+{
+  "script": {
+    "title": "The muscle that connects your spine to your legs",
+    "platform": "tiktok",
+    "topic": "psoas as a deep muscle lock",
+    "hook_pattern_used": "Surprising fact",
+    "structure_used": "Fact -> anatomy -> sitting shortens it -> why it matters -> find it -> confirm it -> hold and release -> safety -> CTA",
+    "target_length_s": 75,
+    "hook": "Just one muscle connects the bones of your lower back to your legs.",
+    "on_screen_hook_text": "1 muscle links low back to legs",
+    "beats": [
+      {
+        "time": "3-10s",
+        "voiceover": "It's your psoas. It starts on your lower spine, runs through your pelvis, and attaches to the medial aspect of your femur.",
+        "on_screen_text": "Meet your psoas",
+        "b_roll": "Anatomy graphic of the psoas, or tracing its path on your own body",
+        "stock_search": "psoas anatomy"
+      },
+      {
+        "time": "9-12s",
+        "voiceover": "Sit all day and it stays short.",
+        "on_screen_text": "Sit all day = short psoas",
+        "b_roll": "Animated skeleton moving from standing to sitting, psoas shortening",
+        "stock_search": "person sitting down chair"
+      },
+      {
+        "time": "10-18s",
+        "voiceover": "When it can't lengthen, your hips and lower back have to work around it. That's why I call it a deep muscle lock. And you can release it yourself.",
+        "on_screen_text": "A deep muscle lock you can release",
+        "b_roll": "Person standing up stiffly from a desk",
+        "stock_search": "office worker standing up stiff"
+      },
+      {
+        "time": "18-30s",
+        "voiceover": "Lie on your back, knees bent. Find the bony point at the front of your hip. Move about two inches in toward your belly button. On an exhale, slowly sink your fingertips in.",
+        "on_screen_text": "Hip bone, 2 inches in, sink on the exhale",
+        "b_roll": "You on a mat demonstrating hand placement, top-down shot",
+        "stock_search": "woman lying on mat"
+      },
+      {
+        "time": "30-38s",
+        "voiceover": "Now slightly raise that leg. If you're on your psoas, you'll feel it contract under your fingers. Don't feel it? Shift your fingers a little and try again. Then set the leg down and let it relax.",
+        "on_screen_text": "Raise the leg slightly. Feel it contract? You found it.",
+        "b_roll": "Close-up: foot lifting slightly, fingers staying in place",
+        "stock_search": "lying hip flexor exercise"
+      },
+      {
+        "time": "38-48s",
+        "voiceover": "Hold gentle pressure and breathe slowly for a minute. Not to the point of pain. You're inviting it to let go, not forcing it. Then switch sides.",
+        "on_screen_text": "Gentle. Breathe. 1 minute each side.",
+        "b_roll": "You breathing slowly, belly rising under your hands",
+        "stock_search": "breathing relaxation lying down"
+      }
+    ],
+    "cta": "Save this for tonight, and follow for more deep muscle locks.",
+    "caption": "Your psoas is the only muscle linking your lumbar spine to the inside of your femur. Here's how to find it and help it release, gently.",
+    "hashtags": [
+      "transformationalmassage",
+      "psoas",
+      "hipflexors",
+      "lowerbackpain",
+      "mobility"
+    ],
+    "health_claims": [
+      {
+        "claim": "The psoas is the only muscle connecting the lumbar spine directly to the femur",
+        "basis": "Standard anatomy",
+        "confidence": "well established"
+      },
+      {
+        "claim": "Prolonged sitting keeps the hip flexors in a shortened position",
+        "basis": "Basic biomechanics",
+        "confidence": "well established"
+      },
+      {
+        "claim": "A restricted psoas can make the hips and lower back compensate",
+        "basis": "Functional anatomy; practitioner experience",
+        "confidence": "some evidence"
+      },
+      {
+        "claim": "Gentle sustained self-pressure on the psoas can help it relax",
+        "basis": "Practitioner experience; commonly taught self-care technique",
+        "confidence": "opinion/experience"
+      }
+    ],
+    "safety_line": "Feel a pulse? Move your fingers slightly. Skip this if you're pregnant, recently had abdominal surgery or have a hernia, and stop if you feel sharp pain or tingling.",
+    "why_this_should_perform": "'Only one muscle' fact hook, then a hands-on follow-along viewers save and try that night."
+  },
+  "checks": {
+    "health": [],
+    "originality": [],
+    "pacing": {
+      "words": 208,
+      "estimated_seconds": 80,
+      "target_seconds": 75,
+      "ok": true
+    }
+  }
+}

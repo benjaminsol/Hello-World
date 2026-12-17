@@ -1,0 +1,64 @@
+{
+  "script": {
+    "title": "Posture isn't a position",
+    "platform": "instagram",
+    "topic": "act-ure, not posture (Feldenkrais)",
+    "hook_pattern_used": "Myth-bust",
+    "structure_used": "Myth -> reframe -> the cue -> in daily life -> CTA",
+    "target_length_s": 35,
+    "hook": "Sitting up straight isn't good posture. Here's what is.",
+    "on_screen_hook_text": "Sitting up straight isn't it",
+    "beats": [
+      {
+        "time": "3-11s",
+        "voiceover": "When you 'fix' your posture, you lock into a position. It lasts about ten seconds. Then you slump again.",
+        "on_screen_text": "Holding a position doesn't last",
+        "b_roll": "Someone snapping upright at a desk, then sinking back"
+      },
+      {
+        "time": "11-21s",
+        "voiceover": "Feldenkrais called it act-ure instead of posture. It's something you do while you move, not a pose you hold. In Transformational Massage, I teach it as a relationship between two points.",
+        "on_screen_text": "Act-ure, not posture",
+        "b_roll": "You walking, then sitting, then reaching, all fluid"
+      },
+      {
+        "time": "21-31s",
+        "voiceover": "Your solar plexus and the front of your pelvis. Keep the space between them gently long, whether you're sitting, walking or dancing, and the rest of you finds its way.",
+        "on_screen_text": "Keep this space long",
+        "b_roll": "Hand marking the two points; then dancing in the kitchen"
+      }
+    ],
+    "cta": "Save this and practice it on your next walk.",
+    "caption": "Posture isn't a pose you hold. It's a relationship you keep while you move.",
+    "hashtags": [
+      "transformationalmassage",
+      "posture",
+      "feldenkrais",
+      "movement"
+    ],
+    "health_claims": [
+      {
+        "claim": "Moshe Feldenkrais used the term 'acture' to describe posture as dynamic",
+        "basis": "Feldenkrais's own writing",
+        "confidence": "well established"
+      },
+      {
+        "claim": "Keeping this space lengthened helps the rest of the body align",
+        "basis": "Practitioner experience",
+        "confidence": "opinion/experience"
+      }
+    ],
+    "safety_line": "",
+    "why_this_should_perform": "Contrarian hook against the most common posture advice, credible reference, and a cue viewers can use anywhere."
+  },
+  "checks": {
+    "health": [],
+    "originality": [],
+    "pacing": {
+      "words": 99,
+      "estimated_seconds": 38,
+      "target_seconds": 35,
+      "ok": true
+    }
+  }
+}

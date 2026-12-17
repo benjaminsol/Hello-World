@@ -1,0 +1,60 @@
+{
+  "script": {
+    "title": "Stop what you're doing",
+    "platform": "tiktok",
+    "topic": "5-minute body awareness practice",
+    "hook_pattern_used": "Pattern interrupt command",
+    "structure_used": "Interrupt -> the practice -> why it works -> CTA",
+    "target_length_s": 35,
+    "hook": "Stop what you're doing. Seriously, stop for one minute.",
+    "on_screen_hook_text": "STOP. One minute.",
+    "beats": [
+      {
+        "time": "2-10s",
+        "voiceover": "Check in with your body. Feel for any tightness. Your jaw. Your shoulders. Your hands. Found some? Let it go. Now consciously relax.",
+        "on_screen_text": "Check in. Feel it. Let it go.",
+        "b_roll": "You at a desk, freezing mid-typing, closing your eyes"
+      },
+      {
+        "time": "10-20s",
+        "voiceover": "That's it. Do that five times a day, one minute at a time. Five minutes total. Even on your busiest day.",
+        "on_screen_text": "5 x 1 minute = 5 minutes a day",
+        "b_roll": "Quick cuts: in the car, in the kitchen, in a queue, at the desk"
+      },
+      {
+        "time": "20-31s",
+        "voiceover": "It breaks the unconscious momentum of your day, so you don't find your shoulders up around your ears at five o'clock. It's how I teach body awareness in Transformational Massage.",
+        "on_screen_text": "Shoulders by your ears at 5pm?",
+        "b_roll": "Shoulders creeping up over a timelapse, then dropping"
+      }
+    ],
+    "cta": "Set five reminders today and tell me which one surprised you.",
+    "caption": "5 minutes a day, split into five 1-minute check-ins. Simple, not easy to remember. Set the reminders.",
+    "hashtags": [
+      "transformationalmassage",
+      "bodyawareness",
+      "stressrelief",
+      "deskworker",
+      "mindfulness"
+    ],
+    "health_claims": [
+      {
+        "claim": "Brief, regular relaxation breaks can reduce habitual muscle tension",
+        "basis": "Research on micro-breaks and relaxation training; practitioner experience",
+        "confidence": "some evidence"
+      }
+    ],
+    "safety_line": "",
+    "why_this_should_perform": "Command hook stops the scroll, viewers do the practice in real time, and the 5 x 1 minute framing removes the 'too busy' objection."
+  },
+  "checks": {
+    "health": [],
+    "originality": [],
+    "pacing": {
+      "words": 94,
+      "estimated_seconds": 36,
+      "target_seconds": 35,
+      "ok": true
+    }
+  }
+}
